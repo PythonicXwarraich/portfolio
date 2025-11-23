@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-text {
+            background: linear-gradient(45deg, #00dc82, #00b4d8, #7209b7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+                 
+        .navbar-scrolled {
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(75, 85, 99, 0.3);
+        }
+     </style>
+</head>
+<body class="bg-gray-900 min-h-screen">
+    <!-- Navbar -->
+    <div class="p-5">
+      <nav class="bg-transparent fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between h-16">
+            <div class="flex items-center">
+              <div class="text-2xl sm:text-2xl lg:text-3xl font-bold gradient-text">DebuggerPro</div>
+            </div>
+            <div class="hidden md:flex items-center space-x-4 lg:space-x-8">
+              <a href="{% url 'index' %}"
+                class="text-gray-300 hover:text-cyan-400 transition-colors duration-300 text-sm lg:text-base">Home</a>
+              <a href="{% url 'skills_page' %}"
+                class="text-gray-300 hover:text-cyan-400 transition-colors duration-300 text-sm lg:text-base">Services</a>
+              <a href="{% url 'projects' %}"
+                class="text-gray-300 hover:text-cyan-400 transition-colors duration-300 text-sm lg:text-base">Projects</a>
+              <a href="{% url 'about' %}"
+                class="text-gray-300 hover:text-cyan-400 transition-colors duration-300 text-sm lg:text-base">About</a>
+              <a href="{% url 'contact' %}"
+                class="text-gray-300 hover:text-cyan-400 transition-colors duration-300 text-sm lg:text-base">Contact</a>
+              <!-- Review Button for Desktop -->
+              <button class="hidden lg:block bg-gradient-to-r from-cyan-500 to-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:from-cyan-600 hover:to-blue-600 transition-all duration-300 transform hover:scale-105">
+                Write Review
+              </button>
+            </div>
+            <div class="md:hidden flex items-center space-x-3">
+              <!-- Review Button for Mobile/Tablet -->
+              <button class="bg-gradient-to-r from-cyan-500 to-blue-500 text-white px-3 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-medium hover:from-cyan-600 hover:to-blue-600 transition-all duration-300">
+                <span class="hidden sm:inline">Review</span>
+                <span class="sm:hidden">★</span>
+              </button>
+              <button class="text-gray-300 hover:text-cyan-400 transition-colors duration-300" id="mobile-menu-btn">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 sm:h-10 sm:w-10" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+          
+          <!-- Mobile Menu -->
+          <div class="md:hidden hidden" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 bg-gray-800 bg-opacity-95 rounded-lg mt-2 backdrop-blur-sm">
+              <a href="{% url 'index' %}" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 text-base font-medium transition-colors duration-300">Home</a>
+              <a href="{% url 'skills_page' %}" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 text-base font-medium transition-colors duration-300">Services</a>
+              <a href="{% url 'projects' %}" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 text-base font-medium transition-colors duration-300">Projects</a>
+              <a href="{% url 'about' %}" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 text-base font-medium transition-colors duration-300">About</a>
+              <a href="{% url 'contact' %}" class="text-gray-300 hover:text-cyan-400 block px-3 py-2 text-base font-medium transition-colors duration-300">Contact</a>
+              <div class="px-3 py-2">
+                <button class="w-full bg-gradient-to-r from-cyan-500 to-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:from-cyan-600 hover:to-blue-600 transition-all duration-300">
+                  Write Review
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+      
+      
+      
+      <script>
+        // Scroll effect for navbar background
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+        
+        // Mobile menu toggle functionality
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!mobileMenuBtn.contains(event.target) && !mobileMenu.contains(event.target)) {
+                mobileMenu.classList.add('hidden');
+            }
+        });
+      </script>
+</body>
+</html>

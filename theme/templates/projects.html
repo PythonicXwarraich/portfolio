@@ -1,0 +1,1172 @@
+{% load static tailwind_tags %}
+{% tailwind_css %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects Portfolio | WebDevCo</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+      body {
+        font-family: 'Poppins', sans-serif;
+        overflow-x: hidden;
+        background-color: #0a0b10;
+        color: #f2f5f9;
+      }
+
+      @keyframes gradient-wave {
+        0% {
+          background-position: 0% 50%;
+        }
+
+        50% {
+          background-position: 100% 50%;
+        }
+
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .gradient-text {
+        background: linear-gradient(45deg, #00dc82, #00b4d8, #7209b7);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 300% 300%;
+        animation: gradient-wave 8s ease infinite;
+      }
+
+      .projects-header-bg {
+        background: linear-gradient(135deg, #1a103b 0%, #0e1e3d 50%, #071931 100%);
+      }
+
+      .hero-shape {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 70%;
+        height: 100%;
+        clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+        z-index: -1;
+      }
+
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(40px);
+        opacity: 0.4;
+      }
+
+      .floating {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+
+        50% {
+          transform: translateY(-20px);
+        }
+
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .card {
+        backdrop-filter: blur(10px);
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 220, 130, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      .project-card {
+        transition: all 0.5s ease;
+        overflow: hidden;
+        transform-style: preserve-3d;
+        perspective: 1000px;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px) scale(1.02);
+      }
+
+      .project-card:hover .card-overlay {
+        opacity: 1;
+      }
+
+      .project-card:hover .project-image {
+        transform: scale(1.05);
+      }
+
+      .project-image {
+        transition: all 0.8s ease;
+      }
+
+      .card-overlay {
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+      }
+
+      .glow {
+        animation: glow 3s ease-in-out infinite alternate;
+      }
+
+      @keyframes glow {
+        from {
+          box-shadow: 0 0 5px -5px #00dc82;
+        }
+
+        to {
+          box-shadow: 0 0 20px 5px #00dc82;
+        }
+      }
+
+      .btn-primary {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-primary:after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.2);
+        transition: width 0.3s ease;
+      }
+
+      .btn-primary:hover:after {
+        width: 120%;
+      }
+
+      .filter-active {
+        background-color: rgba(0, 220, 130, 0.2);
+        color: #00dc82;
+      }
+
+      .holographic-border {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .holographic-border::before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, #00dc82, #00b4d8, #7209b7);
+        z-index: -1;
+        animation: gradient-wave 8s linear infinite;
+        background-size: 300% 300%;
+      }
+
+      .shape {
+        position: absolute;
+        border-radius: 50%;
+        background: linear-gradient(45deg, rgba(0, 220, 130, 0.6), rgba(0, 180, 216, 0.6));
+        filter: blur(40px);
+        z-index: -1;
+      }
+
+      .parallax-element {
+        transition: transform 0.3s ease-out;
+      }
+
+      .tech-badge {
+        transform: translateY(20px);
+        opacity: 0;
+        transition: all 0.5s ease;
+      }
+
+      .project-card:hover .tech-badge {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .project-showcase {
+        transition: all 0.5s ease;
+      }
+
+      .project-showcase:hover {
+        box-shadow: 0 0 30px rgba(0, 220, 130, 0.3);
+      }
+
+      .scroll-indicator {
+        animation: bounce 2s infinite;
+      }
+
+      @keyframes bounce {
+
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+
+        40% {
+          transform: translateY(-20px);
+        }
+
+        60% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .tech-stack-item {
+        transform: translateY(30px);
+        opacity: 0;
+      }
+
+      .scale-in {
+        animation: scaleIn 0.5s forwards;
+      }
+
+      @keyframes scaleIn {
+        from {
+          transform: scale(0.8);
+          opacity: 0;
+        }
+
+        to {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+
+      .fade-in {
+        animation: fadeIn 0.8s forwards;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+
+      .slide-in-left {
+        animation: slideInLeft 0.8s forwards;
+      }
+
+      @keyframes slideInLeft {
+        from {
+          transform: translateX(-50px);
+          opacity: 0;
+        }
+
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      .slide-in-right {
+        animation: slideInRight 0.8s forwards;
+      }
+
+      @keyframes slideInRight {
+        from {
+          transform: translateX(50px);
+          opacity: 0;
+        }
+
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+
+      .rotate-in {
+        animation: rotateIn 0.8s forwards;
+      }
+
+      @keyframes rotateIn {
+        from {
+          transform: rotate(-10deg);
+          opacity: 0;
+        }
+
+        to {
+          transform: rotate(0);
+          opacity: 1;
+        }
+      }
+
+      .project-nav {
+        transition: all 0.3s ease;
+      }
+
+      .project-nav:hover {
+        transform: scale(1.1);
+      }
+
+      .cursor-follow {
+        width: 40px;
+        height: 40px;
+        border: 2px solid #00dc82;
+        border-radius: 50%;
+        position: fixed;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 9999;
+        opacity: 0;
+        transition: all 0.3s ease;
+        mix-blend-mode: difference;
+      }
+
+      .stats-counter {
+        display: inline-block;
+      }
+
+      .stat-value {
+        font-weight: bold;
+        display: inline-block;
+      }
+
+      .stat-label {
+        display: block;
+        font-size: 0.875rem;
+      }
+
+      .progress-bar {
+        height: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+        overflow: hidden;
+        margin-bottom: 24px;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #00dc82, #00b4d8);
+        border-radius: 4px;
+        width: 0;
+        transition: width 1.5s ease;
+      }
+
+      .marquee {
+        white-space: nowrap;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .marquee-content {
+        display: inline-block;
+        animation: marquee 20s linear infinite;
+      }
+
+      @keyframes marquee {
+        0% {
+          transform: translateX(0);
+        }
+
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      .testimonial-card {
+        transition: all 0.5s ease;
+      }
+
+      .testimonial-card:hover {
+        transform: translateY(-10px);
+      }
+
+      .quote-icon {
+        opacity: 0.2;
+        transition: all 0.5s ease;
+      }
+
+      .testimonial-card:hover .quote-icon {
+        opacity: 0.4;
+        transform: rotate(15deg);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Cursor Follow Element -->
+    <div class="cursor-follow" id="cursor"></div>
+
+    <div class="p-5">
+      <nav class="bg-transparent fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between h-16">
+            <div class="flex items-center">
+              <div class="text-2xl font-bold gradient-text">DebuggerPro</div>
+            </div>
+            <div class="hidden md:flex items-center space-x-8">
+              <a href="{% url 'index' %}"
+                class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Home</a>
+              <a href="{% url 'skills_page' %}"
+                class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Services</a>
+              <a href="{% url 'projects' %}"
+                class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Projects</a>
+              <a href="{% url 'about' %}"
+                class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">About</a>
+              <a href="{% url 'contact' %}"
+                class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Contact</a>
+            </div>
+            <div class="md:hidden flex mr-14 items-center">
+              <button class="text-gray-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <section class="relative min-h-screen pt-24 overflow-hidden projects-header-bg">
+        <!-- Background Elements -->
+        <div class="blob bg-purple-500 w-64 h-64 top-20 left-10"></div>
+        <div class="blob bg-cyan-500 w-80 h-80 bottom-10 right-10"></div>
+        <div class="blob bg-emerald-500 w-72 h-72 top-40 right-40"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+          <div class="flex flex-col items-center justify-center text-center">
+            <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6">
+              Our <span class="gradient-text">Portfolio</span>
+            </h1>
+            <p class="text-xl text-gray-300 max-w-2xl mb-12">
+              Explore our collection of innovative digital experiences we've created for clients across various
+              industries.
+            </p>
+
+            <!-- Filter Tabs -->
+            <div class="inline-flex flex-wrap justify-center gap-4 mb-16">
+              <button class="filter-btn filter-active px-6 py-2 rounded-full transition-all duration-300"
+                data-filter="all">
+                All Projects
+              </button>
+              <button
+                class="filter-btn px-6 py-2 rounded-full text-gray-300 hover:text-white transition-all duration-300"
+                data-filter="web">
+                Web Development
+              </button>
+              <button
+                class="filter-btn px-6 py-2 rounded-full text-gray-300 hover:text-white transition-all duration-300"
+                data-filter="mobile">
+                Mobile Apps
+              </button>
+              <button
+                class="filter-btn px-6 py-2 rounded-full text-gray-300 hover:text-white transition-all duration-300"
+                data-filter="ecommerce">
+                E-Commerce
+              </button>
+              <button
+                class="filter-btn px-6 py-2 rounded-full text-gray-300 hover:text-white transition-all duration-300"
+                data-filter="ai">
+                AI Solutions
+              </button>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="scroll-indicator absolute bottom-8 left-1/2 transform -translate-x-1/2">
+              <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3">
+                </path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Project -->
+      <section class="py-20 px-6 relative">
+        <div class="shape w-96 h-96 top-0 left-0"></div>
+        <div class="shape w-64 h-64 bottom-0 right-0"></div>
+
+        <div class="max-w-7xl mx-auto">
+          <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-3/5 relative" data-speed="0.1">
+              <div class="holographic-border rounded-3xl overflow-hidden project-showcase">
+                <img src="{% static 'image/WhatsApp Image 2025-05-08 at 20.31.41_9430be7b.jpg' %}"
+                  alt="Featured Project" class="w-full h-auto">
+                <div
+                  class="absolute inset-0 flex items-center justify-center opacity-0 hover:opacity-100 transition-opacity duration-300 bg-black/50">
+                  <button class="px-6 py-3 bg-cyan-500 text-white rounded-lg hover:bg-cyan-600 transition-colors">
+                    View Project
+                  </button>
+                </div>
+              </div>
+              <!-- Moving Tech Elements -->
+              <div class="absolute -top-5 -right-5 bg-gray-900/80 p-4 rounded-lg shadow-lg parallax-element">
+                <div class="flex items-center space-x-2">
+                  <div class="bg-emerald-500 rounded-full w-3 h-3"></div>
+                  <span class="text-emerald-400 text-sm">React Framework</span>
+                </div>
+              </div>
+              <div class="absolute -bottom-5 -left-5 bg-gray-900/80 p-4 rounded-lg shadow-lg parallax-element">
+                <div class="flex items-center space-x-2">
+                  <div class="bg-cyan-500 rounded-full w-3 h-3"></div>
+                  <span class="text-cyan-400 text-sm">99% Performance</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="md:w-2/5 space-y-6">
+              <div class="inline-block px-4 py-1 rounded-full bg-cyan-900/30 text-cyan-400 text-sm mb-2">
+                Featured Project
+              </div>
+              <h2 class="text-4xl font-bold gradient-text">Digital Banking Platform</h2>
+              <p class="text-gray-300 text-lg">
+                THE Plaza is a modern e-commerence platform designed to showcase multiple brands in a clean,
+                intuitive interface. The platform features a responsive design that works seamlessly across
+                all devices, with a focus on user experience and conversion optimization.
+              </p>
+              <div class="flex flex-wrap gap-3 mt-6">
+                <span class="tech-badge px-3 py-1 bg-cyan-600/20 text-cyan-400 rounded-full text-sm">React</span>
+                <span class="tech-badge px-3 py-1 bg-emerald-600/20 text-emerald-400 rounded-full text-sm"
+                  style="transition-delay: 0.1s">Node.js</span>
+                <span class="tech-badge px-3 py-1 bg-purple-600/20 text-purple-400 rounded-full text-sm"
+                  style="transition-delay: 0.2s">GraphQL</span>
+                <span class="tech-badge px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full text-sm"
+                  style="transition-delay: 0.3s">AWS</span>
+              </div>
+              <div class="grid grid-cols-2 gap-4 mt-8">
+                <div class="p-4 bg-gray-900/60 rounded-xl card-hover">
+                  <span class="text-cyan-400 stat-value" data-value="97">0</span><span class="text-cyan-400">%</span>
+                  <p class="text-gray-400 stat-label">User Satisfaction</p>
+                </div>
+                <div class="p-4 bg-gray-900/60 rounded-xl card-hover">
+                  <span class="text-cyan-400 stat-value" data-value="200">0</span><span class="text-cyan-400">%</span>
+                  <p class="text-gray-400 stat-label">Engagement Increase</p>
+                </div>
+              </div>
+              <button
+                class="btn-primary bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-medium py-3 px-6 rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105 mt-8">
+                View Case Study
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Project Showcase Grid -->
+      <section class="py-20 px-6">
+        <div class="max-w-7xl mx-auto">
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 projects-grid">
+            <!-- Project 1 -->
+            <div class="project-card rounded-xl overflow-hidden shadow-lg relative glow" data-category="web">
+              <div class="shape w-32 h-32 top-0 right-0"></div>
+              <div class="shape w-24 h-24 bottom-0 left-0"></div>
+              <div class="relative">
+                <img src="{% static 'image/WhatsApp Image 2025-05-08 at 15.50.51_cfb2bfd4.jpg' %}"
+                  alt="E-Furniture Platform" class="w-full h-64 object-cover project-image">
+                <div class="card-overlay absolute inset-0 flex flex-col justify-end p-6">
+                  <div class="flex flex-wrap gap-2 mb-3">
+                    <span
+                      class="tech-badge px-3 py-1 bg-cyan-600/20 text-cyan-400 rounded-full text-sm">Templates</span>
+                    <span class="tech-badge px-3 py-1 bg-emerald-600/20 text-emerald-400 rounded-full text-sm"
+                      style="transition-delay: 0.1s">Django</span>
+                    <span class="tech-badge px-3 py-1 bg-yellow-600/20 text-yellow-400 rounded-full text-sm"
+                      style="transition-delay: 0.2s">Stripe</span>
+                  </div>
+                  <h3 class="text-xl font-semibold text-white">Luxury E-Furniture Platform</h3>
+                  <p class="text-gray-300 mt-1">High-end shopping experience </p>
+                </div>
+              </div>
+              <div class="p-6 bg-gray-900/50 backdrop-filter backdrop-blur-sm">
+                <div class="flex justify-between items-center">
+                  <span class="text-cyan-400">Completed in 3 months</span>
+                  <a href="{% url 'furniture' %}" class="text-white hover:text-cyan-400 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card rounded-xl overflow-hidden shadow-lg relative glow" data-category="mobile">
+              <div class="shape w-32 h-32 top-0 left-0"></div>
+              <div class="shape w-24 h-24 bottom-0 right-0"></div>
+              <div class="relative">
+                <img src="{% static 'image/WhatsApp Image 2025-05-08 at 20.54.03_9dd5a770.jpg' %}" alt="Fitness App"
+                  class="w-full h-64 object-cover project-image">
+                <div class="card-overlay absolute inset-0 flex flex-col justify-end p-6">
+                  <div class="flex flex-wrap gap-2 mb-3">
+                    <span class="tech-badge px-3 py-1 bg-purple-600/20 text-purple-400 rounded-full text-sm">React
+                      Native</span>
+                    <span class="tech-badge px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full text-sm"
+                      style="transition-delay: 0.1s">Firebase</span>
+                    <span class="tech-badge px-3 py-1 bg-green-600/20 text-green-400 rounded-full text-sm"
+                      style="transition-delay: 0.2s">HealthKit</span>
+                  </div>
+                  <h3 class="text-xl font-semibold text-white">Health & Fitness Mobile App</h3>
+                  <p class="text-gray-300 mt-1">Personalized workout plans and nutrition tracking</p>
+                </div>
+              </div>
+              <div class="p-6 bg-gray-900/50 backdrop-filter backdrop-blur-sm">
+                <div class="flex justify-between items-center">
+                  <span class="text-cyan-400">100k+ downloads</span>
+                  <a href="{% url 'karma' %}" class="text-white hover:text-cyan-400 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card rounded-xl overflow-hidden shadow-lg relative glow" data-category="ai">
+              <div class="shape w-32 h-32 bottom-0 left-1/2 transform -translate-x-1/2"></div>
+              <div class="shape w-24 h-24 top-0 left-1/4"></div>
+              <div class="relative">
+                <img src="{% static 'image/WhatsApp Image 2025-05-08 at 21.22.09_8f605b48.jpg' %}" alt="AI Analytics"
+                  class="w-full h-64 object-cover project-image">
+                <div class="card-overlay absolute inset-0 flex flex-col justify-end p-6">
+                  <div class="flex flex-wrap gap-2 mb-3">
+                    <span class="tech-badge px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full text-sm">Python</span>
+                    <span class="tech-badge px-3 py-1 bg-red-600/20 text-red-400 rounded-full text-sm"
+                      style="transition-delay: 0.1s">TensorFlow</span>
+                    <span class="tech-badge px-3 py-1 bg-yellow-600/20 text-yellow-400 rounded-full text-sm"
+                      style="transition-delay: 0.2s">AWS</span>
+                  </div>
+                  <h3 class="text-xl font-semibold text-white">AI-Powered Analytics Platform</h3>
+                  <p class="text-gray-300 mt-1">Real-time business intelligence with predictive insights</p>
+                </div>
+              </div>
+              <div class="p-6 bg-gray-900/50 backdrop-filter backdrop-blur-sm">
+                <div class="flex justify-between items-center">
+                  <span class="text-cyan-400">Increased ROI by 40%</span>
+                  <a href="{% url 'cozastore' %}" class="text-white hover:text-cyan-400 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 4 -->
+            <div class="project-card rounded-xl overflow-hidden shadow-lg relative glow" data-category="ecommerce">
+              <div class="shape w-32 h-32 top-0 right-0"></div>
+              <div class="shape w-24 h-24 bottom-0 left-0"></div>
+              <div class="relative">
+                <img src="{% static 'image/WhatsApp Image 2025-04-22 at 13.52.14_e6ebd01a.jpg' %}"
+                  alt="Online Marketplace" class="w-full h-64 object-cover project-image">
+                <div class="card-overlay absolute inset-0 flex flex-col justify-end p-6">
+                  <div class="flex flex-wrap gap-2 mb-3">
+                    <span
+                      class="tech-badge px-3 py-1 bg-purple-600/20 text-purple-400 rounded-full text-sm">Next.js</span>
+                    <span class="tech-badge px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full text-sm"
+                      style="transition-delay: 0.1s">MongoDB</span>
+                    <span class="tech-badge px-3 py-1 bg-emerald-600/20 text-emerald-400 rounded-full text-sm"
+                      style="transition-delay: 0.2s">Docker</span>
+                  </div>
+                  <h3 class="text-xl font-semibold text-white">Multi-Vendor Marketplace</h3>
+                  <p class="text-gray-300 mt-1">Scalable platform connecting sellers with customers</p>
+                </div>
+              </div>
+              <div class="p-6 bg-gray-900/50 backdrop-filter backdrop-blur-sm">
+                <div class="flex justify-between items-center">
+                  <span class="text-cyan-400">500+ active vendors</span>
+                  <a href="{% url 'eflyer' %}" class="text-white hover:text-cyan-400 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 5 -->
+            <div class="project-card rounded-xl overflow-hidden shadow-lg relative glow" data-category="web">
+              <div class="shape w-32 h-32 top-0 left-0"></div>
+              <div class="shape w-24 h-24 bottom-0 right-0"></div>
+              <div class="relative">
+                <img src="{% static 'image/WhatsApp Image 2025-05-08 at 22.04.24_c7518ec6.jpg' %}"
+                  alt="Real Estate Platform" class="w-full h-64 object-cover project-image">
+                <div class="card-overlay absolute inset-0 flex flex-col justify-end p-6">
+                  <div class="flex flex-wrap gap-2 mb-3">
+                    <span class="tech-badge px-3 py-1 bg-cyan-600/20 text-cyan-400 rounded-full text-sm">Vue.js</span>
+                    <span class="tech-badge px-3 py-1 bg-emerald-600/20 text-emerald-400 rounded-full text-sm"
+                      style="transition-delay: 0.1s">Laravel</span>
+                    <span class="tech-badge px-3 py-1 bg-yellow-600/20 text-yellow-400 rounded-full text-sm"
+                      style="transition-delay: 0.2s">Google Maps API</span>
+                  </div>
+                  <h3 class="text-xl font-semibold text-white">Real Estate Platform</h3>
+                  <p class="text-gray-300 mt-1">Interactive property listing with virtual tours</p>
+                </div>
+              </div>
+              <div class="p-6 bg-gray-900/50 backdrop-filter backdrop-blur-sm">
+                <div class="flex justify-between items-center">
+                  <span class="text-cyan-400">35% faster property search</span>
+                  <a href="{% url 'smartwatch' %}" class="text-white hover:text-cyan-400 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Project 6 -->
+            <div class="project-card rounded-xl overflow-hidden shadow-lg relative glow" data-category="mobile">
+              <div class="shape w-32 h-32 bottom-0 right-0"></div>
+              <div class="shape w-24 h-24 top-0 left-0"></div>
+              <div class="relative">
+                <img src="{% static 'image/WhatsApp Image 2025-05-08 at 22.20.02_05a624e4.jpg' %}"
+                  alt="Food Delivery App" class="w-full h-64 object-cover project-image">
+                <div class="card-overlay absolute inset-0 flex flex-col justify-end p-6">
+                  <div class="flex flex-wrap gap-2 mb-3">
+                    <span
+                      class="tech-badge px-3 py-1 bg-purple-600/20 text-purple-400 rounded-full text-sm">Flutter</span>
+                    <span class="tech-badge px-3 py-1 bg-red-600/20 text-red-400 rounded-full text-sm"
+                      style="transition-delay: 0.1s">Firebase</span>
+                    <span class="tech-badge px-3 py-1 bg-blue-600/20 text-blue-400 rounded-full text-sm"
+                      style="transition-delay: 0.2s">Stripe</span>
+                  </div>
+                  <h3 class="text-xl font-semibold text-white">Food Delivery Mobile App</h3>
+                  <p class="text-gray-300 mt-1">Seamless ordering and real-time delivery tracking</p>
+                </div>
+              </div>
+              <div class="p-6 bg-gray-900/50 backdrop-filter backdrop-blur-sm">
+                <div class="flex justify-between items-center">
+                  <span class="text-cyan-400">50k+ active users</span>
+                  <a href="{% url 'shoppers' %}" class="text-white hover:text-cyan-400 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                      stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Load More Button -->
+          <div class="flex justify-center mt-16">
+            <button
+              class="btn-primary bg-gradient-to-r from-purple-500 to-cyan-500 text-white font-medium py-3 px-10 rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105">
+              Load More Projects
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Stats Section -->
+      <section class="py-20 px-6 relative bg-gray-900/50">
+        <div class="shape w-96 h-96 top-0 right-0"></div>
+        <div class="shape w-64 h-64 bottom-0 left-0"></div>
+
+        <div class="max-w-7xl mx-auto">
+          <h2 class="text-4xl font-bold text-center mb-16">Our <span class="gradient-text">Impact</span> in Numbers</h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="card p-8 rounded-xl text-center">
+              <div class="text-5xl font-bold text-cyan-400 mb-2">
+                <span class="stat-value" data-value="150">0</span><span>+</span>
+              </div>
+              <p class="text-gray-300">Projects Completed</p>
+            </div>
+
+            <div class="card p-8 rounded-xl text-center">
+              <div class="text-5xl font-bold text-emerald-400 mb-2">
+                <span class="stat-value" data-value="98">0</span><span>%</span>
+              </div>
+              <p class="text-gray-300">Client Satisfaction</p>
+            </div>
+
+            <div class="card p-8 rounded-xl text-center">
+              <div class="text-5xl font-bold text-purple-400 mb-2">
+                <span class="stat-value" data-value="12">0</span><span>+</span>
+              </div>
+              <p class="text-gray-300">Years of Experience</p>
+            </div>
+
+            <div class="card p-8 rounded-xl text-center">
+              <div class="text-5xl font-bold text-yellow-400 mb-2">
+                <span class="stat-value" data-value="85">0</span><span>+</span>
+              </div>
+              <p class="text-gray-300">Expert Developers</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section class="py-20 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+          <h2 class="text-4xl font-bold text-center mb-4">Client <span class="gradient-text">Testimonials</span></h2>
+          <p class="text-gray-300 text-center max-w-2xl mx-auto mb-16">What our clients say about working with us and
+            the
+            impact our solutions have made on their businesses.</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Testimonial 1 -->
+            <div class="testimonial-card card p-8 rounded-xl relative overflow-hidden">
+              <div class="quote-icon absolute top-4 right-4 text-5xl text-cyan-500">
+                <i class="fas fa-quote-right"></i>
+              </div>
+              <div class="mb-6">
+                <div class="flex items-center gap-1 text-yellow-400">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+              <p class="text-gray-300 italic mb-6">"The team at WebDevCo transformed our outdated website into a
+                powerful
+                marketing tool. Our conversion rate has increased by 200% within just two months of launch."</p>
+              <div class="flex items-center">
+                <div class="w-12 h-12 rounded-full bg-cyan-500 flex items-center justify-center text-white font-bold">JD
+                </div>
+                <div class="ml-4">
+                  <h4 class="text-white font-medium">John Doe</h4>
+                  <p class="text-gray-400 text-sm">CEO, TechStart Inc.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="testimonial-card card p-8 rounded-xl relative overflow-hidden">
+              <div class="quote-icon absolute top-4 right-4 text-5xl text-emerald-500">
+                <i class="fas fa-quote-right"></i>
+              </div>
+              <div class="mb-6">
+                <div class="flex items-center gap-1 text-yellow-400">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                </div>
+              </div>
+              <p class="text-gray-300 italic mb-6">"Their mobile app development expertise helped us launch our product
+                months ahead of schedule. The user experience is flawless and our customers love it."</p>
+              <div class="flex items-center">
+                <div
+                  class="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center text-white font-bold">
+                  SJ</div>
+                <div class="ml-4">
+                  <h4 class="text-white font-medium">Sarah Johnson</h4>
+                  <p class="text-gray-400 text-sm">Product Manager, FitLife</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="testimonial-card card p-8 rounded-xl relative overflow-hidden">
+              <div class="quote-icon absolute top-4 right-4 text-5xl text-purple-500">
+                <i class="fas fa-quote-right"></i>
+              </div>
+              <div class="mb-6">
+                <div class="flex items-center gap-1 text-yellow-400">
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star"></i>
+                  <i class="fas fa-star-half-alt"></i>
+                </div>
+              </div>
+              <p class="text-gray-300 italic mb-6">"The e-commerce platform they built has revolutionized our business.
+                Sales have increased by 150% and customer complaints have dropped to near zero."</p>
+              <div class="flex items-center">
+                <div class="w-12 h-12 rounded-full bg-purple-500 flex items-center justify-center text-white font-bold">
+                  RM
+                </div>
+                <div class="ml-4">
+                  <h4 class="text-white font-medium">Robert Miller</h4>
+                  <p class="text-gray-400 text-sm">Founder, StyleHub</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact CTA -->
+      <section class="py-20 px-6 relative projects-header-bg">
+        <div class="max-w-4xl mx-auto text-center">
+          <h2 class="text-4xl font-bold mb-6">Ready to Build Your <span class="gradient-text">Next Project</span>?</h2>
+          <p class="text-gray-300 text-lg mb-10 max-w-2xl mx-auto">
+            Let's collaborate to create an innovative digital solution that drives results for your business.
+          </p>
+          <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <button
+              class="btn-primary bg-gradient-to-r from-emerald-500 to-cyan-500 text-white font-medium py-4 px-8 rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105">
+              Start a Project
+            </button>
+            <button
+              class="bg-transparent border-2 border-cyan-400 text-cyan-400 font-medium py-4 px-8 rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105 hover:border-cyan-300 hover:text-cyan-300">
+              View More Work
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-12 px-6 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <!-- Company Info -->
+          <div>
+            <h3 class="text-xl font-bold text-white mb-4">WebDevCo</h3>
+            <p class="text-gray-400 mb-6">Creating stunning digital experiences that drive business growth.</p>
+            <div class="flex space-x-4">
+              <a href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+                </svg>
+              </a>
+              <a href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                </svg>
+              </a>
+              <a href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+              </a>
+              <a href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h3 class="text-xl font-bold text-white mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Home</a>
+              </li>
+              <li><a href="#services"
+                  class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Services</a></li>
+              <li><a href="#portfolio"
+                  class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Portfolio</a></li>
+              <li><a href="#pricing"
+                  class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Pricing</a></li>
+              <li><a href="#contact"
+                  class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Services -->
+          <div>
+            <h3 class="text-xl font-bold text-white mb-4">Services</h3>
+            <ul class="space-y-2">
+              <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Web
+                  Design</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Web
+                  Development</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">E-Commerce</a>
+              </li>
+              <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Mobile
+                  Apps</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Digital
+                  Marketing</a></li>
+            </ul>
+          </div>
+
+          <!-- Newsletter -->
+          <div>
+            <h3 class="text-xl font-bold text-white mb-4">Newsletter</h3>
+            <p class="text-gray-400 mb-4">Subscribe to our newsletter to receive updates and special offers.</p>
+            <form action="#" method="POST" class="flex">
+              <input type="email" placeholder="Your email"
+                class="flex-grow bg-gray-800 text-white rounded-l-lg p-3 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+              <button type="submit"
+                class="bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white font-medium py-3 px-4 rounded-r-lg transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 WebDevCo. All rights reserved.</p>
+          <div class="flex space-x-6">
+            <a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300 text-sm">Privacy
+              Policy</a>
+            <a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300 text-sm">Terms of
+              Service</a>
+            <a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300 text-sm">Cookie
+              Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function () {
+          if (window.scrollY > 50) {
+            navbar.classList.add('bg-gray-900', 'shadow-lg');
+          } else {
+            navbar.classList.remove('bg-gray-900', 'shadow-lg');
+          }
+        });
+
+        // Custom cursor
+        // const cursor = document.getElementById('cursor');
+        // document.addEventListener('mousemove', function (e) {
+        //   cursor.style.opacity = '1';
+        //   cursor.style.left = e.clientX + 'px';
+        //   cursor.style.top = e.clientY + 'px';
+        // });
+
+        // Project filtering
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+          btn.addEventListener('click', function () {
+            // Update active state
+            filterBtns.forEach(b => b.classList.remove('filter-active'));
+            this.classList.add('filter-active');
+
+            const filter = this.getAttribute('data-filter');
+
+            projectCards.forEach(card => {
+              if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                card.style.display = 'block';
+                setTimeout(() => {
+                  card.style.opacity = '1';
+                  card.style.transform = 'translateY(0)';
+                }, 100);
+              } else {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                  card.style.display = 'none';
+                }, 300);
+              }
+            });
+          });
+        });
+
+        // Animate stats counter
+        const statValues = document.querySelectorAll('.stat-value');
+
+        function animateStats() {
+          statValues.forEach(stat => {
+            const value = parseInt(stat.getAttribute('data-value'));
+            let current = 0;
+            const increment = value / 50;
+            const timer = setInterval(() => {
+              current += increment;
+              if (current >= value) {
+                clearInterval(timer);
+                stat.textContent = value;
+              } else {
+                stat.textContent = Math.floor(current);
+              }
+            }, 30);
+          });
+        }
+
+        // Initialize GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Parallax effect for moving elements
+        document.querySelectorAll('.parallax-element').forEach(element => {
+          window.addEventListener('mousemove', (e) => {
+            const speed = element.getAttribute('data-speed') || 0.1;
+            const x = (window.innerWidth - e.pageX * speed) / 100;
+            const y = (window.innerHeight - e.pageY * speed) / 100;
+            element.style.transform = `translateX(${x}px) translateY(${y}px)`;
+          });
+        });
+
+        // Scrolling animations
+        gsap.utils.toArray('.project-card').forEach((card, i) => {
+          ScrollTrigger.create({
+            trigger: card,
+            start: 'top bottom-=100px',
+            end: 'bottom center',
+            onEnter: () => {
+              gsap.to(card, {
+                y: 0,
+                opacity: 1,
+                duration: 0.7,
+                delay: i * 0.1
+              });
+            },
+            once: true
+          });
+        });
+
+        // Stats animation
+        ScrollTrigger.create({
+          trigger: '.stat-value',
+          start: 'top bottom-=100px',
+          onEnter: animateStats,
+          once: true
+        });
+
+        // Lazy load images
+
+      });
+    </script>
+  </body>
+
+</html>

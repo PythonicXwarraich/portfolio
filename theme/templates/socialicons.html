@@ -1,0 +1,61 @@
+{% load static tailwind_tags %}
+{% tailwind_css %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media Icons</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .social-icons {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 100;
+        }
+        
+        .social-icon {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px);
+            color: #3b82f6;
+        }
+    </style>
+</head>
+<body >
+    
+    
+    <!-- Social Media Icons Column -->
+    <div class="social-icons flex flex-col space-y-4">
+        <!-- GitHub -->
+        <a href="#" class="social-icon text-gray-800 hover:text-blue-500">
+            <i class="fab fa-github text-2xl"></i>
+        </a>
+        
+        <!-- Instagram -->
+        <a href="#" class="social-icon text-gray-800 hover:text-blue-500">
+            <i class="fab fa-instagram text-2xl"></i>
+        </a>
+        
+        <!-- LinkedIn -->
+        <a href="#" class="social-icon text-gray-800 hover:text-blue-500">
+            <i class="fab fa-linkedin text-2xl"></i>
+        </a>
+        
+        <!-- Freelancer -->
+        <a href="#" class="social-icon text-gray-800 hover:text-blue-500">
+            <i class="fab fa-freelancer text-2xl"></i>
+        </a>
+        
+        <!-- Fiverr (using "F" icon since there's no official Fiverr icon in Font Awesome) -->
+        <a href="#" class="social-icon text-gray-800 hover:text-blue-500 font-bold">
+            <span class="flex items-center justify-center w-6 h-6 border-2 border-gray-800 rounded-full hover:border-blue-500">F</span>
+        </a>
+    </div>
+</body>
+</html>

@@ -1,0 +1,568 @@
+{% load static tailwind_tags %}
+{% tailwind_css %}
+{% load static %}
+{% load static tailwind_tags %}
+{% tailwind_css %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>IT Services | Your Company</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.0/flowbite.min.css" rel="stylesheet" />
+    </head>
+
+    <body class="bg-gray-950 text-white min-h-screen">
+        <!-- Header/Navigation would go here -->
+        <nav class="bg-transparent fixed w-full z-50 transition-all duration-300" id="navbar">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <div class="text-2xl font-bold gradient-text">DebuggerPro</div>
+                    </div>
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="{% url 'index' %}"
+                            class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Home</a>
+                        <a href="{% url 'skills_page' %}"
+                            class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Services</a>
+                        <a href="{% url 'projects' %}"
+                            class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Projects</a>
+                        <a href="{% url 'about' %}"
+                            class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">About</a>
+                        <a href="{% url 'contact' %}"
+                            class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Contact</a>
+                    </div>
+                    <div class="md:hidden flex mr-14 items-center">
+                        <button class="text-gray-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!-- Hero Section -->
+        <div class="relative overflow-hidden bg-gradient-to-b from-gray-900 to-gray-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-10 md:mb-0">
+                        <div class="text-yellow-400 mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                            </svg>
+                        </div>
+                        <h1 class="text-4xl font-bold tracking-tight text-white mb-4">IT Services & Solutions</h1>
+                        <p class="text-xl text-gray-300 mb-6">Comprehensive IT solutions to drive your business forward
+                            with best-in-class technology services and support.</p>
+                        <div class="flex space-x-4">
+                            <a href="#contact"
+                                class="bg-yellow-500 hover:bg-yellow-600 text-white font-medium py-2 px-6 rounded-lg transition duration-300">Get
+                                a Consultation</a>
+                            <a href="#services"
+                                class="border border-yellow-400 text-yellow-400 hover:bg-yellow-400/10 font-medium py-2 px-6 rounded-lg transition duration-300">Explore
+                                Services</a>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center">
+                        <div
+                            class="w-full max-w-md h-80 bg-gray-800/50 backdrop-filter backdrop-blur-lg rounded-xl relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-yellow-500/20 to-orange-500/20"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="h-40 w-40 bg-gray-900/60 rounded-xl relative overflow-hidden mx-auto">
+                                        <div class="absolute inset-0 flex items-center justify-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-yellow-400/40"
+                                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                    d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    <div class="h-40 w-40 bg-gray-900/60 rounded-xl relative overflow-hidden mx-auto">
+                                        <div class="absolute inset-0 flex items-center justify-center">
+                                            <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-yellow-400/40"
+                                                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                                    d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                                            </svg>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <section id="services" class="py-16 bg-gray-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <h2 class="text-3xl font-bold text-white mb-6">Our IT Services</h2>
+                    <p class="text-gray-300">We offer a comprehensive range of IT services to meet the needs of
+                        businesses of all sizes.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                    <!-- Managed IT Services -->
+                    <div
+                        class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 border border-gray-800 hover:border-yellow-400/30 transition-all">
+                        <div class="text-yellow-400 mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-4">Managed IT Services</h3>
+                        <p class="text-gray-300 mb-6">Comprehensive IT management and support for your business,
+                            including network monitoring, system maintenance, and security.</p>
+                        <ul class="text-gray-400 space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-yellow-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                24/7 network monitoring
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-yellow-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Proactive maintenance
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-yellow-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Help desk support
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Cybersecurity -->
+                    <div
+                        class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 border border-gray-800 hover:border-yellow-400/30 transition-all">
+                        <div class="text-yellow-400 mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-4">Cybersecurity</h3>
+                        <p class="text-gray-300 mb-6">Protect your business from cyber threats with our comprehensive
+                            security solutions, including threat detection and response.</p>
+                        <ul class="text-gray-400 space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-yellow-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Vulnerability assessments
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-yellow-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Threat detection & response
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-yellow-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Security policy implementation
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Technical Support -->
+                    <div
+                        class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 border border-gray-800 hover:border-yellow-400/30 transition-all">
+                        <div class="text-yellow-400 mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-4">Technical Support</h3>
+                        <p class="text-gray-300 mb-6">Reliable technical support for your software systems, websites,
+                            and applications. Our experts are available to troubleshoot issues and provide maintenance
+                            services.</p>
+                        <ul class="text-gray-400 space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-yellow-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                24/7 system monitoring
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-yellow-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Issue troubleshooting & resolution
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-yellow-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Regular maintenance & updates
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Additional Services Section -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <h2 class="text-3xl font-bold text-white mb-6">Specialized IT Solutions</h2>
+                    <p class="text-gray-300">From cloud infrastructure to network design, we offer specialized IT
+                        solutions to address your specific business needs.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+                    <!-- Cloud Services -->
+                    <div class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 flex">
+                        <div class="mr-6">
+                            <div class="text-yellow-400 bg-yellow-400/10 p-3 rounded-lg inline-block">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Cloud Services</h3>
+                            <p class="text-gray-300">Comprehensive cloud solutions including migration, management, and
+                                optimization of your cloud infrastructure.</p>
+                        </div>
+                    </div>
+
+                    <!-- Network Design -->
+                    <div class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 flex">
+                        <div class="mr-6">
+                            <div class="text-yellow-400 bg-yellow-400/10 p-3 rounded-lg inline-block">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Network Design & Implementation</h3>
+                            <p class="text-gray-300">Custom network architecture design and implementation to improve
+                                performance, security, and reliability.</p>
+                        </div>
+                    </div>
+
+                    <!-- IT Consulting -->
+                    <div class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 flex">
+                        <div class="mr-6">
+                            <div class="text-yellow-400 bg-yellow-400/10 p-3 rounded-lg inline-block">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-2">IT Consulting & Strategy</h3>
+                            <p class="text-gray-300">Strategic IT planning and consulting to align your technology
+                                investments with your business objectives.</p>
+                        </div>
+                    </div>
+
+                    <!-- Disaster Recovery -->
+                    <div class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 flex">
+                        <div class="mr-6">
+                            <div class="text-yellow-400 bg-yellow-400/10 p-3 rounded-lg inline-block">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Disaster Recovery</h3>
+                            <p class="text-gray-300">Business continuity and disaster recovery planning to ensure your
+                                operations can quickly recover from disruptions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section class="py-16 bg-gray-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <h2 class="text-3xl font-bold text-white mb-6">Why Choose Our IT Services</h2>
+                    <p class="text-gray-300">We're committed to providing reliable, efficient, and innovative IT
+                        solutions that drive business success.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mt-12">
+                    <!-- Expertise -->
+                    <div class="text-center">
+                        <div
+                            class="mx-auto h-16 w-16 rounded-full bg-yellow-400/20 flex items-center justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-400" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Expert Team</h3>
+                        <p class="text-gray-300">Certified IT professionals with years of industry experience.</p>
+                    </div>
+
+                    <!-- Proactive -->
+                    <div class="text-center">
+                        <div
+                            class="mx-auto h-16 w-16 rounded-full bg-yellow-400/20 flex items-center justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-400" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Proactive Approach</h3>
+                        <p class="text-gray-300">We identify and resolve issues before they impact your business.</p>
+                    </div>
+
+                    <!-- Customized -->
+                    <div class="text-center">
+                        <div
+                            class="mx-auto h-16 w-16 rounded-full bg-yellow-400/20 flex items-center justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-400" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">Customized Solutions</h3>
+                        <p class="text-gray-300">Tailored IT services designed around your unique business needs.</p>
+                    </div>
+
+                    <!-- 24/7 Support -->
+                    <div class="text-center">
+                        <div
+                            class="mx-auto h-16 w-16 rounded-full bg-yellow-400/20 flex items-center justify-center mb-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-400" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-white mb-2">24/7 Support</h3>
+                        <p class="text-gray-300">Round-the-clock technical support whenever you need assistance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Case Studies -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <h2 class="text-3xl font-bold text-white mb-6">Client Success Stories</h2>
+                    <p class="text-gray-300">See how our IT services have helped businesses optimize their technology
+                        infrastructure and achieve their goals.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                    <!-- Case Study 1 -->
+                    <div class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl overflow-hidden">
+                        <div class="h-56 bg-gray-800 relative">
+                            <div class="absolute inset-0 bg-gradient-to-br from-yellow-500/20 to-yellow-700/20"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20 text-yellow-400/30" fill="none"
+                                    viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold text-white mb-2">Regional Healthcare Provider</h3>
+                            <p class="text-gray-300 mb-4">
+                                Modernized IT infrastructure with cloud migration and enhanced security measures,
+                                reducing operational costs by 30%.
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="text-xs bg-yellow-400/10 text-yellow-400 px-2 py-1 rounded-full">Cloud
+                                    Migration</span>
+                                <span
+                                    class="text-xs bg-yellow-400/10 text-yellow-400 px-2 py-1 rounded-full">Cybersecurity</span>
+                                <span class="text-xs bg-yellow-400/10 text-yellow-400 px-2 py-1 rounded-full">Cost
+                                    Optimization</span>
+                            </div>
+                            <a href="#" class="text-sm text-yellow-400 hover:underline">Read Case Study →</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Footer -->
+        <footer class="bg-gray-900 py-12 px-6 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <!-- Company Info -->
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-4">WebDevCo</h3>
+                        <p class="text-gray-400 mb-6">Creating stunning digital experiences that drive
+                            business growth.</p>
+                        <div class="flex space-x-4">
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+                                </svg>
+                            </a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                                </svg>
+                            </a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                </svg>
+                            </a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-4">Quick Links</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Home</a>
+                            </li>
+                            <li><a href="#services"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Services</a>
+                            </li>
+                            <li><a href="#portfolio"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Portfolio</a>
+                            </li>
+                            <li><a href="#pricing"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Pricing</a>
+                            </li>
+                            <li><a href="#contact"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Services -->
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-4">Services</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Web
+                                    Design</a></li>
+                            <li><a href="#"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Web
+                                    Development</a></li>
+                            <li><a href="#"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">E-Commerce</a>
+                            </li>
+                            <li><a href="#"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Mobile
+                                    Apps</a></li>
+                            <li><a href="#"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Digital
+                                    Marketing</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-4">Newsletter</h3>
+                        <p class="text-gray-400 mb-4">Subscribe to our newsletter to receive updates and
+                            special offers.</p>
+                        <form action="#" method="POST" class="flex">
+                            <input type="email" placeholder="Your email"
+                                class="flex-grow bg-gray-800 text-white rounded-l-lg p-3 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                            <button type="submit"
+                                class="bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white font-medium py-3 px-4 rounded-r-lg transition-all duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 WebDevCo. All rights reserved.
+                    </p>
+                    <div class="flex space-x-6">
+                        <a href="#"
+                            class="text-gray-400 hover:text-emerald-400 transition-colors duration-300 text-sm">Privacy
+                            Policy</a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-emerald-400 transition-colors duration-300 text-sm">Terms
+                            of
+                            Service</a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-emerald-400 transition-colors duration-300 text-sm">Cookie
+                            Policy</a>
+                    </div>
+                </div>
+            </div>
+
+        </footer>

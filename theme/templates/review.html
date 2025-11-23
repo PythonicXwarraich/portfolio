@@ -1,0 +1,619 @@
+{% load static tailwind_tags %}
+{% tailwind_css %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Share Your Experience - Client Reviews</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .glow {
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #10b981, #06b6d4, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .star-rating {
+            display: flex;
+            gap: 4px;
+        }
+        
+        .star {
+            cursor: pointer;
+            font-size: 1.5rem; /* Smaller base size for mobile */
+            color: #4b5563;
+            transition: all 0.2s ease;
+        }
+        
+        .star:hover,
+        .star.active {
+            color: #fbbf24;
+            transform: scale(1.1);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pulse-glow {
+            animation: pulseGlow 2s infinite;
+        }
+        
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(16, 185, 129, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(16, 185, 129, 0.6); }
+        }
+        
+        .form-input {
+            background: rgba(17, 24, 39, 0.8);
+            border: 1px solid rgba(75, 85, 99, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+            background: rgba(17, 24, 39, 0.9);
+        }
+        
+        /* Django form error styling */
+        .error {
+            color: #ef4444;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
+        
+        .errorlist {
+            list-style-type: none;
+            padding: 0;
+            margin: 0.25rem 0 0 0;
+        }
+        
+        .error-field {
+            border-color: #ef4444 !important;
+        }
+        
+        .success-message {
+            background-color: #10b981;
+            color: white;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Responsive adjustments */
+        @media (min-width: 640px) {
+            .star {
+                font-size: 1.75rem; /* Medium screens */
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .star {
+                font-size: 2rem; /* Large screens */
+            }
+        }
+        
+        /* Mobile menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-open {
+            display: block;
+        }
+        
+        /* Scrollable table on mobile */
+        .table-container {
+            overflow-x: auto;
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-950 via-gray-900 to-gray-800 min-h-screen">
+    <!-- Mobile Menu Button -->
+    <div class="fixed top-4 right-4 z-50 md:hidden">
+        <button id="menuToggle" class="bg-gray-800/80 backdrop-blur-md text-white p-3 rounded-full shadow-lg">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu">
+        <div class="flex justify-between items-center mb-6">
+            <h2 class="text-xl font-bold text-white">Navigation</h2>
+            <button id="closeMenu" class="text-gray-300 hover:text-white">
+                <i class="fas fa-times text-2xl"></i>
+            </button>
+        </div>
+        <nav class="space-y-4">
+            <a href="#" class="block text-gray-300 hover:text-white py-2 border-b border-gray-700">Home</a>
+            <a href="#" class="block text-gray-300 hover:text-white py-2 border-b border-gray-700">Reviews</a>
+            <a href="#" class="block text-gray-300 hover:text-white py-2 border-b border-gray-700">About</a>
+            <a href="#" class="block text-gray-300 hover:text-white py-2 border-b border-gray-700">Contact</a>
+        </nav>
+    </div>
+
+    <!-- Background Effects -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute top-1/4 left-1/4 w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 bg-emerald-500/10 rounded-full blur-3xl floating-animation"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 bg-cyan-500/10 rounded-full blur-3xl floating-animation" style="animation-delay: -2s;"></div>
+        <div class="absolute top-1/2 left-1/2 w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 bg-purple-500/10 rounded-full blur-3xl floating-animation" style="animation-delay: -4s;"></div>
+    </div>
+
+    <div class="container mx-auto px-4 py-12 relative z-10">
+        <!-- Header Section -->
+        <div class="text-center mb-8 md:mb-16">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6">
+                <span class="gradient-text">Share Your Experience</span>
+            </h1>
+            <p class="text-base sm:text-lg md:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+                Your feedback is the cornerstone of our growth and the fuel that drives our passion for excellence. 
+                Every word you share helps us serve you better and motivates our team to reach new heights.
+            </p>
+        </div>
+
+        <!-- Motivational Content Section -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 mb-12 md:mb-16">
+            <!-- Why Your Review Matters -->
+            <div class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 md:p-8 card-hover glow">
+                <div class="flex items-center mb-4 md:mb-6">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-r from-emerald-500 to-cyan-500 rounded-lg flex items-center justify-center mr-3 md:mr-4">
+                        <svg class="w-5 h-5 md:w-6 md:h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-white">Why Your Review Matters</h3>
+                </div>
+                <ul class="space-y-3 md:space-y-4 text-gray-300 text-sm md:text-base">
+                    <li class="flex items-start">
+                        <div class="w-2 h-2 bg-emerald-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                        <span>Helps us understand what we're doing right and where we can improve</span>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="w-2 h-2 bg-cyan-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                        <span>Motivates our team to continue delivering exceptional service</span>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="w-2 h-2 bg-purple-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                        <span>Assists future clients in making informed decisions</span>
+                    </li>
+                    <li class="flex items-start">
+                        <div class="w-2 h-2 bg-pink-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                        <span>Builds trust and credibility within our community</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Impact Stats -->
+            <div class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 md:p-8 card-hover">
+                <div class="flex items-center mb-4 md:mb-6">
+                    <div class="w-10 h-10 md:w-12 md:h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center justify-center mr-3 md:mr-4">
+                        <svg class="w-5 h-5 md:w-6 md:h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl md:text-2xl font-bold text-white">Your Impact</h3>
+                </div>
+                <div class="grid grid-cols-2 gap-3 md:gap-4">
+                    <div class="text-center p-3 md:p-4 bg-gray-800/50 rounded-lg">
+                        <div class="text-2xl md:text-3xl font-bold gradient-text">98%</div>
+                        <div class="text-xs md:text-sm text-gray-400">Client Satisfaction</div>
+                    </div>
+                    <div class="text-center p-3 md:p-4 bg-gray-800/50 rounded-lg">
+                        <div class="text-2xl md:text-3xl font-bold gradient-text">500+</div>
+                        <div class="text-xs md:text-sm text-gray-400">Projects Completed</div>
+                    </div>
+                    <div class="text-center p-3 md:p-4 bg-gray-800/50 rounded-lg">
+                        <div class="text-2xl md:text-3xl font-bold gradient-text">4.9</div>
+                        <div class="text-xs md:text-sm text-gray-400">Average Rating</div>
+                    </div>
+                    <div class="text-center p-3 md:p-4 bg-gray-800/50 rounded-lg">
+                        <div class="text-2xl md:text-3xl font-bold gradient-text">24/7</div>
+                        <div class="text-xs md:text-sm text-gray-400">Support Available</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Review Form -->
+        <div class="max-w-4xl mx-auto">
+            <div class="bg-gray-900/40 backdrop-filter backdrop-blur-lg rounded-2xl overflow-hidden pulse-glow">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500 via-cyan-500 to-purple-500"></div>
+                
+                <div class="p-6 sm:p-8 md:p-12">
+                    <div class="text-center mb-6 md:mb-10">
+                        <h2 class="text-2xl md:text-3xl font-bold text-white mb-3 md:mb-4">Tell Us About Your Experience</h2>
+                        <p class="text-gray-300 text-sm md:text-base">Every detail matters to us. Your honest feedback helps us grow and serve you better.</p>
+                    </div>
+
+                    <!-- Django Form -->
+                    <form class="space-y-6 md:space-y-8" method="POST" id="reviewForm">
+                        {% csrf_token %}
+                        
+                        <!-- Success Message -->
+                        {% if success %}
+                        <div class="success-message">
+                            <i class="fas fa-check-circle mr-2"></i>
+                            Thank you for your valuable feedback! Your review has been submitted successfully.
+                        </div>
+                        {% endif %}
+
+                        <!-- Client Information -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Full Name *</label>
+                                <input type="text" name="full_name" required 
+                                    class="form-input w-full px-4 py-3 rounded-lg text-white placeholder-gray-500 focus:outline-none {% if form.full_name.errors %}error-field{% endif %}" 
+                                    placeholder="John Doe"
+                                    value="{{ form.full_name.value|default:'' }}">
+                                {% if form.full_name.errors %}
+                                <div class="error">{{ form.full_name.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Email Address *</label>
+                                <input type="email" name="email" required 
+                                    class="form-input w-full px-4 py-3 rounded-lg text-white placeholder-gray-500 focus:outline-none {% if form.email.errors %}error-field{% endif %}" 
+                                    placeholder="john@example.com"
+                                    value="{{ form.email.value|default:'' }}">
+                                {% if form.email.errors %}
+                                <div class="error">{{ form.email.errors.0 }}</div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Company/Organization</label>
+                                <input type="text" name="company" 
+                                    class="form-input w-full px-4 py-3 rounded-lg text-white placeholder-gray-500 focus:outline-none" 
+                                    placeholder="Your Company Name"
+                                    value="{{ form.company.value|default:'' }}">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Project Type</label>
+                                <select name="project_type" class="form-input w-full px-4 py-3 rounded-lg text-white focus:outline-none">
+                                    <option value="">Select Project Type</option>
+                                    <option value="basic" {% if form.project_type.value == 'basic' %}selected{% endif %}>Basic Website (5 pages)</option>
+                                    <option value="professional" {% if form.project_type.value == 'professional' %}selected{% endif %}>Professional Website (10 pages)</option>
+                                    <option value="enterprise" {% if form.project_type.value == 'enterprise' %}selected{% endif %}>Enterprise Solution</option>
+                                    <option value="ecommerce" {% if form.project_type.value == 'ecommerce' %}selected{% endif %}>E-commerce Platform</option>
+                                    <option value="custom" {% if form.project_type.value == 'custom' %}selected{% endif %}>Custom Application</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Overall Rating -->
+                        <div class="text-center py-4 md:py-6">
+                            <h3 class="text-lg md:text-xl font-semibold text-white mb-3 md:mb-4">Overall Experience Rating</h3>
+                            <div class="star-rating justify-center mb-3 md:mb-4" id="starRating">
+                                <span class="star" data-rating="1">★</span>
+                                <span class="star" data-rating="2">★</span>
+                                <span class="star" data-rating="3">★</span>
+                                <span class="star" data-rating="4">★</span>
+                                <span class="star" data-rating="5">★</span>
+                            </div>
+                            <input type="hidden" name="overall_rating" id="overallRating" value="{{ form.overall_rating.value|default:'0' }}">
+                            <p class="text-xs md:text-sm text-gray-400" id="ratingText">Click to rate your experience</p>
+                            {% if form.overall_rating.errors %}
+                            <div class="error">{{ form.overall_rating.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Detailed Ratings -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+                            <div class="space-y-4 md:space-y-6">
+                                <h4 class="text-base md:text-lg font-semibold text-white border-b border-gray-700 pb-2">Service Quality</h4>
+                                
+                                <div>
+                                    <label class="block text-xs md:text-sm text-gray-300 mb-2">Communication & Responsiveness</label>
+                                    <div class="flex items-center space-x-3 md:space-x-4">
+                                        <input type="range" min="1" max="5" value="{{ form.communication.value|default:'5' }}" 
+                                            class="flex-1 accent-emerald-500" name="communication" id="communication">
+                                        <span class="text-emerald-400 font-semibold text-sm md:text-base" id="communicationValue">{{ form.communication.value|default:'5' }}/5</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs md:text-sm text-gray-300 mb-2">Technical Expertise</label>
+                                    <div class="flex items-center space-x-3 md:space-x-4">
+                                        <input type="range" min="1" max="5" value="{{ form.technical.value|default:'5' }}" 
+                                            class="flex-1 accent-emerald-500" name="technical" id="technical">
+                                        <span class="text-emerald-400 font-semibold text-sm md:text-base" id="technicalValue">{{ form.technical.value|default:'5' }}/5</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs md:text-sm text-gray-300 mb-2">Project Timeline</label>
+                                    <div class="flex items-center space-x-3 md:space-x-4">
+                                        <input type="range" min="1" max="5" value="{{ form.timeline.value|default:'5' }}" 
+                                            class="flex-1 accent-emerald-500" name="timeline" id="timeline">
+                                        <span class="text-emerald-400 font-semibold text-sm md:text-base" id="timelineValue">{{ form.timeline.value|default:'5' }}/5</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4 md:space-y-6">
+                                <h4 class="text-base md:text-lg font-semibold text-white border-b border-gray-700 pb-2">Value & Support</h4>
+                                
+                                <div>
+                                    <label class="block text-xs md:text-sm text-gray-300 mb-2">Value for Money</label>
+                                    <div class="flex items-center space-x-3 md:space-x-4">
+                                        <input type="range" min="1" max="5" value="{{ form.value.value|default:'5' }}" 
+                                            class="flex-1 accent-emerald-500" name="value" id="value">
+                                        <span class="text-emerald-400 font-semibold text-sm md:text-base" id="valueValue">{{ form.value.value|default:'5' }}/5</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs md:text-sm text-gray-300 mb-2">After-Sales Support</label>
+                                    <div class="flex items-center space-x-3 md:space-x-4">
+                                        <input type="range" min="1" max="5" value="{{ form.support.value|default:'5' }}" 
+                                            class="flex-1 accent-emerald-500" name="support" id="support">
+                                        <span class="text-emerald-400 font-semibold text-sm md:text-base" id="supportValue">{{ form.support.value|default:'5' }}/5</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs md:text-sm text-gray-300 mb-2">Would Recommend</label>
+                                    <div class="flex items-center space-x-3 md:space-x-4">
+                                        <input type="range" min="1" max="5" value="{{ form.recommend.value|default:'5' }}" 
+                                            class="flex-1 accent-emerald-500" name="recommend" id="recommend">
+                                        <span class="text-emerald-400 font-semibold text-sm md:text-base" id="recommendValue">{{ form.recommend.value|default:'5' }}/5</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Written Review -->
+                        <div class="space-y-3 md:space-y-4">
+                            <label class="block text-base md:text-lg font-semibold text-white">Share Your Story</label>
+                            <p class="text-xs md:text-sm text-gray-400">Tell us about your journey with us. What challenges did we help you overcome? How has our work impacted your business?</p>
+                            <textarea name="written_review" rows="5" 
+                                class="form-input w-full px-4 py-3 rounded-lg text-white placeholder-gray-500 focus:outline-none resize-none {% if form.written_review.errors %}error-field{% endif %}" 
+                                placeholder="Your detailed experience helps us understand our impact and motivates our team to continue delivering excellence. Please share specific details about your project, our collaboration, and the results you achieved...">{{ form.written_review.value|default:'' }}</textarea>
+                            {% if form.written_review.errors %}
+                            <div class="error">{{ form.written_review.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <!-- What We Did Best -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                            <div>
+                                <label class="block text-base md:text-lg font-semibold text-white mb-2">What Did We Excel At?</label>
+                                <p class="text-xs md:text-sm text-gray-400 mb-3">Help us understand our strengths</p>
+                                <div class="space-y-2 max-h-40 overflow-y-auto text-sm">
+                                    <label class="flex items-center text-gray-300 cursor-pointer">
+                                        <input type="checkbox" name="excellence" value="communication" class="mr-2 accent-emerald-500" 
+                                            {% if "communication" in form.excellence.value %}checked{% endif %}> Clear Communication
+                                    </label>
+                                    <label class="flex items-center text-gray-300 cursor-pointer">
+                                        <input type="checkbox" name="excellence" value="deadlines" class="mr-2 accent-emerald-500" 
+                                            {% if "deadlines" in form.excellence.value %}checked{% endif %}> Meeting Deadlines
+                                    </label>
+                                    <label class="flex items-center text-gray-300 cursor-pointer">
+                                        <input type="checkbox" name="excellence" value="technical" class="mr-2 accent-emerald-500" 
+                                            {% if "technical" in form.excellence.value %}checked{% endif %}> Technical Quality
+                                    </label>
+                                    <label class="flex items-center text-gray-300 cursor-pointer">
+                                        <input type="checkbox" name="excellence" value="design" class="mr-2 accent-emerald-500" 
+                                            {% if "design" in form.excellence.value %}checked{% endif %}> Creative Design
+                                    </label>
+                                    <label class="flex items-center text-gray-300 cursor-pointer">
+                                        <input type="checkbox" name="excellence" value="problem_solving" class="mr-2 accent-emerald-500" 
+                                            {% if "problem_solving" in form.excellence.value %}checked{% endif %}> Problem Solving
+                                    </label>
+                                    <label class="flex items-center text-gray-300 cursor-pointer">
+                                        <input type="checkbox" name="excellence" value="support" class="mr-2 accent-emerald-500" 
+                                            {% if "support" in form.excellence.value %}checked{% endif %}> Post-Launch Support
+                                    </label>
+                                    <label class="flex items-center text-gray-300 cursor-pointer">
+                                        <input type="checkbox" name="excellence" value="budget" class="mr-2 accent-emerald-500" 
+                                            {% if "budget" in form.excellence.value %}checked{% endif %}> Budget Management
+                                    </label>
+                                    <label class="flex items-center text-gray-300 cursor-pointer">
+                                        <input type="checkbox" name="excellence" value="requirements" class="mr-2 accent-emerald-500" 
+                                            {% if "requirements" in form.excellence.value %}checked{% endif %}> Understanding Requirements
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-base md:text-lg font-semibold text-white mb-2">Areas for Improvement</label>
+                                <p class="text-xs md:text-sm text-gray-400 mb-3">Your constructive feedback helps us grow</p>
+                                <textarea name="improvement_areas" rows="5" 
+                                    class="form-input w-full px-4 py-3 rounded-lg text-white placeholder-gray-500 focus:outline-none resize-none" 
+                                    placeholder="We value honest feedback. Please share any areas where you think we could improve our service, process, or communication...">{{ form.improvement_areas.value|default:'' }}</textarea>
+                            </div>
+                        </div>
+
+                        <!-- Additional Information -->
+                        <div class="space-y-3 md:space-y-4">
+                            <label class="block text-base md:text-lg font-semibold text-white">Would You Like to Share More?</label>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4 text-sm">
+                                <label class="flex items-center text-gray-300 cursor-pointer">
+                                    <input type="checkbox" name="permission" class="mr-3 accent-emerald-500" 
+                                        {% if form.permission.value %}checked{% endif %}>
+                                    <span>Permission to use this review on our website</span>
+                                </label>
+                                <label class="flex items-center text-gray-300 cursor-pointer">
+                                    <input type="checkbox" name="follow_up" class="mr-3 accent-emerald-500" 
+                                        {% if form.follow_up.value %}checked{% endif %}>
+                                    <span>Open to follow-up questions</span>
+                                </label>
+                                <label class="flex items-center text-gray-300 cursor-pointer">
+                                    <input type="checkbox" name="future_collab" class="mr-3 accent-emerald-500" 
+                                        {% if form.future_collab.value %}checked{% endif %}>
+                                    <span>Interested in future collaborations</span>
+                                </label>
+                                <label class="flex items-center text-gray-300 cursor-pointer">
+                                    <input type="checkbox" name="recommend_others" class="mr-3 accent-emerald-500" 
+                                        {% if form.recommend_others.value %}checked{% endif %}>
+                                    <span>Would recommend to others</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center pt-6 md:pt-8">
+                            <button type="submit" class="bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white font-bold py-3 px-8 md:py-4 md:px-12 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                                <span class="flex items-center justify-center text-sm md:text-base">
+                                    <svg class="w-4 h-4 md:w-5 md:h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                    </svg>
+                                    Share Your Experience
+                                </span>
+                            </button>
+                            <p class="text-xs md:text-sm text-gray-400 mt-3 md:mt-4">Thank you for taking the time to share your valuable feedback with us!</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Thank You Message -->
+        <div class="text-center mt-10 md:mt-16 p-6 md:p-8 bg-gray-900/20 backdrop-filter backdrop-blur-lg rounded-xl">
+            <h3 class="text-xl md:text-2xl font-bold gradient-text mb-3 md:mb-4">Your Voice Matters</h3>
+            <p class="text-gray-300 max-w-2xl mx-auto text-sm md:text-base">
+                Every review we receive is carefully read and considered. Your feedback directly influences our service improvements, 
+                team training, and future client experiences. Thank you for being part of our journey towards excellence.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const closeMenu = document.getElementById('closeMenu');
+        
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('menu-open');
+        });
+        
+        closeMenu.addEventListener('click', () => {
+            mobileMenu.classList.remove('menu-open');
+        });
+        
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!mobileMenu.contains(e.target) && !menuToggle.contains(e.target)) {
+                mobileMenu.classList.remove('menu-open');
+            }
+        });
+
+        // Star Rating Functionality
+        const stars = document.querySelectorAll('.star');
+        const ratingText = document.getElementById('ratingText');
+        const overallRating = document.getElementById('overallRating');
+        let currentRating = parseInt(overallRating.value) || 0;
+        
+        // Initialize stars based on current rating
+        updateStars();
+        updateRatingText();
+        
+        stars.forEach(star => {
+            star.addEventListener('click', () => {
+                currentRating = parseInt(star.dataset.rating);
+                overallRating.value = currentRating;
+                updateStars();
+                updateRatingText();
+            });
+            
+            star.addEventListener('mouseover', () => {
+                highlightStars(parseInt(star.dataset.rating));
+            });
+        });
+        
+        document.getElementById('starRating').addEventListener('mouseleave', () => {
+            updateStars();
+        });
+        
+        function highlightStars(rating) {
+            stars.forEach((star, index) => {
+                if (index < rating) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+        
+        function updateStars() {
+            highlightStars(currentRating);
+        }
+        
+        function updateRatingText() {
+            const texts = [
+                'Click to rate your experience',
+                'Poor - We\'re sorry to hear that',
+                'Fair - We appreciate your feedback',
+                'Good - Thank you for your review',
+                'Very Good - We\'re glad you had a positive experience',
+                'Excellent - Thank you for the amazing feedback!'
+            ];
+            ratingText.textContent = texts[currentRating];
+        }
+        
+        // Range Slider Updates
+        const sliders = ['communication', 'technical', 'timeline', 'value', 'support', 'recommend'];
+        
+        sliders.forEach(slider => {
+            const element = document.getElementById(slider);
+            const valueElement = document.getElementById(slider + 'Value');
+            
+            element.addEventListener('input', (e) => {
+                valueElement.textContent = e.target.value + '/5';
+            });
+        });
+        
+        // Form Validation
+        document.getElementById('reviewForm').addEventListener('submit', (e) => {
+            if (currentRating === 0) {
+                e.preventDefault();
+                ratingText.innerHTML = '<span class="text-red-500">Please provide an overall rating</span>';
+                return false;
+            }
+            return true;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1385 @@
+{% load static tailwind_tags %}
+{% tailwind_css %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Scraping Services - WebDevCo</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+      body {
+        font-family: 'Poppins', sans-serif;
+        overflow-x: hidden;
+        background-color: #0a0b10;
+        color: #f2f5f9;
+      }
+
+      @keyframes gradient-wave {
+        0% {
+          background-position: 0% 50%;
+        }
+
+        50% {
+          background-position: 100% 50%;
+        }
+
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .gradient-text {
+        background: linear-gradient(45deg, #00dc82, #00b4d8, #7209b7);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-size: 300% 300%;
+        animation: gradient-wave 8s ease infinite;
+      }
+
+      .hero-gradient-bg {
+        background: linear-gradient(135deg, #1a103b 0%, #0e1e3d 50%, #071931 100%);
+      }
+
+      .blob {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(40px);
+        opacity: 0.4;
+      }
+
+      .floating {
+        animation: float 6s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(0px);
+        }
+
+        50% {
+          transform: translateY(-20px);
+        }
+
+        100% {
+          transform: translateY(0px);
+        }
+      }
+
+      .card {
+        backdrop-filter: blur(10px);
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 25px -5px rgba(0, 220, 130, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      }
+
+      .tech-card {
+        transition: all 0.5s ease;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .tech-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        border: 1px solid rgba(0, 180, 216, 0.3);
+      }
+
+      .tech-card:hover .card-icon {
+        transform: rotate(360deg);
+      }
+
+      .card-icon {
+        transition: all 0.8s ease;
+      }
+
+      .glow {
+        animation: glow 3s ease-in-out infinite alternate;
+      }
+
+      @keyframes glow {
+        from {
+          box-shadow: 0 0 5px -5px #00dc82;
+        }
+
+        to {
+          box-shadow: 0 0 20px 5px #00dc82;
+        }
+      }
+
+      .btn-primary {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .btn-primary:after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 100%;
+        background-color: rgba(255, 255, 255, 0.2);
+        transition: width 0.3s ease;
+      }
+
+      .btn-primary:hover:after {
+        width: 120%;
+      }
+
+      .shape {
+        position: absolute;
+        border-radius: 50%;
+        background: linear-gradient(45deg, rgba(0, 220, 130, 0.6), rgba(0, 180, 216, 0.6));
+        filter: blur(40px);
+        z-index: -1;
+      }
+
+      .holographic-border {
+        position: relative;
+        overflow: hidden;
+      }
+
+      .holographic-border::before {
+        content: '';
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        background: linear-gradient(45deg, #00dc82, #00b4d8, #7209b7);
+        z-index: -1;
+        animation: gradient-wave 8s linear infinite;
+        background-size: 300% 300%;
+      }
+
+      .accordion-item {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .accordion-item:hover {
+        background-color: rgba(255, 255, 255, 0.05);
+      }
+
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+
+      .accordion-content.active {
+        max-height: 500px;
+      }
+
+      .accordion-icon {
+        transition: transform 0.3s ease;
+      }
+
+      .accordion-icon.active {
+        transform: rotate(45deg);
+      }
+
+      #particles {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        z-index: -1;
+      }
+
+      .particle {
+        position: absolute;
+        background-color: rgba(255, 255, 255, 0.5);
+        border-radius: 50%;
+        animation: rise linear infinite;
+      }
+
+      @keyframes rise {
+        0% {
+          opacity: 0;
+          transform: translateY(0) rotate(0);
+        }
+
+        50% {
+          opacity: 0.5;
+        }
+
+        100% {
+          opacity: 0;
+          transform: translateY(-100vh) rotate(360deg);
+        }
+      }
+
+      .feature-icon {
+        background: linear-gradient(45deg, #00b4d8, #00dc82);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .process-step {
+        position: relative;
+      }
+
+      .process-step:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        top: 2.5rem;
+        bottom: -2.5rem;
+        left: 1.25rem;
+        width: 2px;
+        background: linear-gradient(to bottom, #00dc82, #00b4d8);
+      }
+
+      .code-window {
+        background-color: #1a1e2d;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+
+      .code-header {
+        background-color: rgba(0, 0, 0, 0.3);
+        padding: 0.5rem 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .code-circle {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        display: inline-block;
+      }
+
+      .code-content {
+        padding: 1rem;
+        font-family: 'Courier New', monospace;
+        font-size: 0.9rem;
+        overflow-x: auto;
+      }
+
+      .code-keyword {
+        color: #ff79c6;
+      }
+
+      .code-function {
+        color: #8be9fd;
+      }
+
+      .code-string {
+        color: #f1fa8c;
+      }
+
+      .code-comment {
+        color: #6272a4;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Particles Background -->
+    <div id="particles"></div>
+
+    <!-- Navbar -->
+    <nav class="bg-transparent fixed w-full z-50 transition-all duration-300" id="navbar">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+          <div class="flex items-center">
+            <div class="text-2xl font-bold gradient-text">DebuggerPro</div>
+          </div>
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="{% url 'index' %}"
+              class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Home</a>
+            <a href="{% url 'skills_page' %}"
+              class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Services</a>
+            <a href="{% url 'projects' %}"
+              class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Projects</a>
+            <a href="{% url 'about' %}"
+              class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">About</a>
+            <a href="{% url 'contact' %}"
+              class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Contact</a>
+          </div>
+          <div class="md:hidden flex mr-14 items-center">
+            <button class="text-gray-300">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 relative overflow-hidden hero-gradient-bg">
+      <div class="blob bg-cyan-500 w-96 h-96 top-0 right-0 opacity-20"></div>
+      <div class="blob bg-purple-500 w-96 h-96 bottom-0 left-0 opacity-20"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="flex flex-col lg:flex-row items-center">
+          <div class="lg:w-6/12 mb-12 lg:mb-0">
+            <div class="lg:pr-10">
+              <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+                Web <span class="gradient-text">Scraping</span> Services
+              </h1>
+              <p class="text-xl text-gray-300 mb-8">
+                Extract valuable data from any website with our advanced web scraping solutions. Transform
+                unstructured
+                web content into structured, usable data for your business needs.
+              </p>
+              <div class="flex flex-wrap gap-4">
+                <a href="#contact"
+                  class="px-8 py-3 bg-gradient-to-r from-cyan-500 to-emerald-500 text-white font-medium rounded-lg shadow-lg hover:shadow-xl transition-all duration-300 btn-primary">
+                  Request Consultation
+                </a>
+                <a href="#technologies"
+                  class="px-8 py-3 bg-transparent border border-cyan-500 text-cyan-400 font-medium rounded-lg hover:bg-cyan-500/10 transition-all duration-300">
+                  Explore Technologies
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="lg:w-6/12">
+            <div class="holographic-border rounded-xl overflow-hidden">
+              <div class="bg-gray-900/70 backdrop-filter backdrop-blur-lg p-6 rounded-xl">
+                <div class="code-window">
+                  <div class="code-header flex items-center space-x-2">
+                    <div class="code-circle bg-red-500"></div>
+                    <div class="code-circle bg-yellow-500"></div>
+                    <div class="code-circle bg-green-500"></div>
+                    <div class="ml-4 text-gray-400 text-sm">scraper.py</div>
+                  </div>
+                  <div class="code-content text-gray-300">
+                    <pre><span class="code-keyword">import</span> scrapy
+<span class="code-keyword">from</span> scrapy.crawler <span class="code-keyword">import</span> CrawlerProcess
+
+<span class="code-comment"># Define your spider</span>
+<span class="code-keyword">class</span> <span class="code-function">ProductSpider</span>(scrapy.Spider):
+    name = <span class="code-string">'products'</span>
+    start_urls = [<span class="code-string">'https://example.com/products'</span>]
+    
+    <span class="code-keyword">def</span> <span class="code-function">parse</span>(self, response):
+        <span class="code-comment"># Extract product information</span>
+        <span class="code-keyword">for</span> product <span class="code-keyword">in</span> response.css(<span class="code-string">'.product-item'</span>):
+            yield {
+                <span class="code-string">'name'</span>: product.css(<span class="code-string">'h2::text'</span>).get(),
+                <span class="code-string">'price'</span>: product.css(<span class="code-string">'.price::text'</span>).get(),
+                <span class="code-string">'description'</span>: product.css(<span class="code-string">'.description::text'</span>).get()
+            }
+        
+        <span class="code-comment"># Follow pagination links</span>
+        next_page = response.css(<span class="code-string">'a.next-page::attr(href)'</span>).get()
+        <span class="code-keyword">if</span> next_page:
+            yield response.follow(next_page, self.parse)</pre>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 relative overflow-hidden">
+      <div class="shape w-96 h-96 top-20 left-0"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Web Scraping <span class="gradient-text">Features</span>
+          </h2>
+          <p class="text-gray-300 max-w-2xl mx-auto">Our web scraping solutions are designed to handle a wide range of
+            data extraction challenges with precision and reliability.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Feature 1 -->
+          <div class="card rounded-xl p-6 hover:bg-gray-800/30">
+            <div class="text-cyan-400 mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-4">Anti-Detection Measures</h3>
+            <p class="text-gray-300">Our scrapers employ advanced techniques to avoid blocking, including rotating
+              proxies, user-agent rotation, and request throttling for seamless data extraction.</p>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="card rounded-xl p-6 hover:bg-gray-800/30">
+            <div class="text-cyan-400 mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-4">Structured Data Extraction</h3>
+            <p class="text-gray-300">Convert messy web data into clean, structured formats like JSON, CSV, or direct
+              database integration for immediate use in your applications.</p>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="card rounded-xl p-6 hover:bg-gray-800/30">
+            <div class="text-cyan-400 mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-4">Scheduled Scraping</h3>
+            <p class="text-gray-300">Set up automated, recurring scraping jobs that run at specified intervals to keep
+              your data fresh and up-to-date without manual intervention.</p>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="card rounded-xl p-6 hover:bg-gray-800/30">
+            <div class="text-cyan-400 mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-4">Dynamic Content Handling</h3>
+            <p class="text-gray-300">Extract data from JavaScript-heavy websites and single-page applications using
+              browser automation techniques that handle dynamic content loading.</p>
+          </div>
+
+          <!-- Feature 5 -->
+          <div class="card rounded-xl p-6 hover:bg-gray-800/30">
+            <div class="text-cyan-400 mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-4">CAPTCHA & Login Handling</h3>
+            <p class="text-gray-300">Our advanced scrapers can navigate login screens, session management, and bypass
+              CAPTCHA protection to access restricted content.</p>
+          </div>
+
+          <!-- Feature 6 -->
+          <div class="card rounded-xl p-6 hover:bg-gray-800/30">
+            <div class="text-cyan-400 mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-4">Scalable Architecture</h3>
+            <p class="text-gray-300">Our solutions scale efficiently from small projects to large-scale data
+              collection
+              operations with distributed crawling capabilities.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technologies Section -->
+    <section id="technologies" class="py-20 relative overflow-hidden bg-gray-900/50">
+      <div class="shape w-96 h-96 top-0 right-0"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Our <span class="gradient-text">Technologies</span></h2>
+          <p class="text-gray-300 max-w-2xl mx-auto">We use the most powerful and flexible web scraping tools and
+            frameworks to deliver robust solutions.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Scrapy -->
+          <div class="tech-card bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6">
+            <div class="text-cyan-400 mb-6 card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-4">Scrapy</h3>
+            <p class="text-gray-300 mb-6">A high-level web crawling and scraping framework for Python that provides a
+              complete solution for extracting data from websites with minimal effort.</p>
+            <ul class="text-gray-400 space-y-2 mb-6">
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Asynchronous architecture for fast crawling
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Built-in support for selecting and extracting data
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Powerful middleware and pipeline system
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Extensive extensibility through plugins
+              </li>
+            </ul>
+            <div class="code-window mt-6">
+              <div class="code-header flex items-center space-x-2">
+                <div class="code-circle bg-red-500"></div>
+                <div class="code-circle bg-yellow-500"></div>
+                <div class="code-circle bg-green-500"></div>
+                <div class="ml-4 text-gray-400 text-sm">scrapy_example.py</div>
+              </div>
+              <div class="code-content text-gray-300 text-sm">
+                <pre><span class="code-keyword">import</span> scrapy
+
+<span class="code-keyword">class</span> <span class="code-function">QuotesSpider</span>(scrapy.Spider):
+    name = <span class="code-string">"quotes"
+        name = "quotes"
+    start_urls = [
+        "https://quotes.toscrape.com/page/1/",
+    ]
+
+    def parse(self, response):
+        for quote in response.css("div.quote"):
+            yield {
+                "text": quote.css("span.text::text").get(),
+                "author": quote.css("span small::text").get(),
+                "tags": quote.css("div.tags a.tag::text").getall(),
+            }
+
+        next_page = response.css("li.next a::attr(href)").get()
+        if next_page is not None:
+            yield response.follow(next_page, self.parse)
+</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selenium -->
+          <div class="tech-card bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6">
+            <div class="text-cyan-400 mb-6 card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-4">Selenium</h3>
+            <p class="text-gray-300 mb-6">A powerful browser automation tool that allows us to control web browsers
+              programmatically and interact with dynamic JavaScript-rendered content.</p>
+            <ul class="text-gray-400 space-y-2 mb-6">
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Full browser automation capabilities
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                JavaScript execution and rendering
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Form filling and button clicking
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Screenshots and debugging capabilities
+              </li>
+            </ul>
+            <div class="code-window mt-6">
+              <div class="code-header flex items-center space-x-2">
+                <div class="code-circle bg-red-500"></div>
+                <div class="code-circle bg-yellow-500"></div>
+                <div class="code-circle bg-green-500"></div>
+                <div class="ml-4 text-gray-400 text-sm">selenium_example.py</div>
+              </div>
+              <div class="code-content text-gray-300 text-sm">
+                <pre><span class="code-keyword">from</span> selenium <span class="code-keyword">import</span> webdriver
+<span class="code-keyword">from</span> selenium.webdriver.common.by <span class="code-keyword">import</span> By
+<span class="code-keyword">from</span> selenium.webdriver.chrome.service <span class="code-keyword">import</span> Service
+<span class="code-keyword">from</span> webdriver_manager.chrome <span class="code-keyword">import</span> ChromeDriverManager
+
+driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()))
+driver.get(<span class="code-string">"https://example.com"</span>)
+
+<span class="code-comment"># Extract data from dynamic content</span>
+elements = driver.find_elements(By.CSS_SELECTOR, <span class="code-string">".product-item"</span>)
+for element in elements:
+    name = element.find_element(By.CSS_SELECTOR, <span class="code-string">".product-name"</span>).text
+    price = element.find_element(By.CSS_SELECTOR, <span class="code-string">".product-price"</span>).text
+    print(f<span class="code-string">"Product: {name}, Price: {price}"</span>)
+
+driver.quit()</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- BeautifulSoup -->
+          <div class="tech-card bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6">
+            <div class="text-cyan-400 mb-6 card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-4">BeautifulSoup</h3>
+            <p class="text-gray-300 mb-6">A Python library for parsing HTML and XML documents, providing a simple way
+              to
+              navigate, search, and modify the parse tree.</p>
+            <ul class="text-gray-400 space-y-2 mb-6">
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Intuitive navigation of parse trees
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Powerful searching and filtering
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Support for different parsers
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Modification capabilities for HTML/XML
+              </li>
+            </ul>
+            <div class="code-window mt-6">
+              <div class="code-header flex items-center space-x-2">
+                <div class="code-circle bg-red-500"></div>
+                <div class="code-circle bg-yellow-500"></div>
+                <div class="code-circle bg-green-500"></div>
+                <div class="ml-4 text-gray-400 text-sm">beautifulsoup_example.py</div>
+              </div>
+              <div class="code-content text-gray-300 text-sm">
+                <pre><span class="code-keyword">import</span> requests
+<span class="code-keyword">from</span> bs4 <span class="code-keyword">import</span> BeautifulSoup
+
+<span class="code-comment"># Get webpage content</span>
+response = requests.get(<span class="code-string">'https://example.com'</span>)
+soup = BeautifulSoup(response.text, <span class="code-string">'html.parser'</span>)
+
+<span class="code-comment"># Find all product elements</span>
+products = soup.select(<span class="code-string">'.product-item'</span>)
+for product in products:
+    name = product.select_one(<span class="code-string">'.product-name'</span>).text.strip()
+    price = product.select_one(<span class="code-string">'.product-price'</span>).text.strip()
+    print(f<span class="code-string">"Product: {name}, Price: {price}"</span>)</pre>
+              </div>
+            </div>
+          </div>
+
+          <!-- Playwright -->
+          <div class="tech-card bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6">
+            <div class="text-cyan-400 mb-6 card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-4">Playwright</h3>
+            <p class="text-gray-300 mb-6">A modern browser automation library that enables reliable end-to-end testing
+              and web scraping for single-page applications and modern web apps.</p>
+            <ul class="text-gray-400 space-y-2 mb-6">
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Cross-browser support (Chrome, Firefox, Safari)
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Auto-wait for elements to be ready
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Network interception and mocking
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Mobile device emulation
+              </li>
+            </ul>
+            <div class="code-window mt-6">
+              <div class="code-header flex items-center space-x-2">
+                <div class="code-circle bg-red-500"></div>
+                <div class="code-circle bg-yellow-500"></div>
+                <div class="code-circle bg-green-500"></div>
+                <div class="ml-4 text-gray-400 text-sm">playwright_example.py</div>
+              </div>
+              <div class="code-content text-gray-300 text-sm">
+                <pre><span class="code-keyword">from</span> playwright.sync_api <span class="code-keyword">import</span> sync_playwright
+
+<span class="code-keyword">def</span> <span class="code-function">scrape_products</span>():
+    <span class="code-keyword">with</span> sync_playwright() <span class="code-keyword">as</span> p:
+        browser = p.chromium.launch()
+        page = browser.new_page()
+        page.goto(<span class="code-string">"https://example.com"</span>)
+        
+        <span class="code-comment"># Wait for products to load</span>
+        page.wait_for_selector(<span class="code-string">".product-item"</span>)
+        
+        <span class="code-comment"># Extract product information</span>
+        products = page.query_selector_all(<span class="code-string">".product-item"</span>)
+        results = []
+        
+        <span class="code-keyword">for</span> product <span class="code-keyword">in</span> products:
+            name = product.query_selector(<span class="code-string">".product-name"</span>).text_content()
+            price = product.query_selector(<span class="code-string">".product-price"</span>).text_content()
+            results.append({<span class="code-string">"name"</span>: name, <span class="code-string">"price"</span>: price})
+        
+        browser.close()
+        <span class="code-keyword">return</span> results</pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="py-20 relative overflow-hidden">
+      <div class="blob bg-purple-500 w-96 h-96 bottom-0 right-0 opacity-10"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Our <span class="gradient-text">Process</span></h2>
+          <p class="text-gray-300 max-w-2xl mx-auto">We follow a systematic approach to deliver high-quality web
+            scraping solutions tailored to your specific needs.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+          <!-- Step 1 -->
+          <div class="process-step">
+            <div class="flex items-start">
+              <div
+                class="flex-shrink-0 bg-gradient-to-r from-cyan-500 to-emerald-500 rounded-full h-10 w-10 flex items-center justify-center text-white font-bold">
+                1</div>
+              <div class="ml-4">
+                <h3 class="text-xl font-semibold text-white mb-2">Requirements Analysis</h3>
+                <p class="text-gray-300 mb-4">We start by understanding your data extraction needs, identifying the
+                  target websites, data points, and the format in which you need the data.</p>
+                <div class="bg-gray-800/50 rounded-lg p-4">
+                  <div class="flex items-center mb-2">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Target website analysis</span>
+                  </div>
+                  <div class="flex items-center mb-2">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Data point identification</span>
+                  </div>
+                  <div class="flex items-center">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Output format specification</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="process-step">
+            <div class="flex items-start">
+              <div
+                class="flex-shrink-0 bg-gradient-to-r from-cyan-500 to-emerald-500 rounded-full h-10 w-10 flex items-center justify-center text-white font-bold">
+                2</div>
+              <div class="ml-4">
+                <h3 class="text-xl font-semibold text-white mb-2">Solution Design</h3>
+                <p class="text-gray-300 mb-4">We design a scraping solution that is efficient, reliable, and
+                  respectful
+                  of the target website's terms of service and rate limits.</p>
+                <div class="bg-gray-800/50 rounded-lg p-4">
+                  <div class="flex items-center mb-2">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Technology selection</span>
+                  </div>
+                  <div class="flex items-center mb-2">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Architecture planning</span>
+                  </div>
+                  <div class="flex items-center">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Ethical considerations</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="process-step">
+            <div class="flex items-start">
+              <div
+                class="flex-shrink-0 bg-gradient-to-r from-cyan-500 to-emerald-500 rounded-full h-10 w-10 flex items-center justify-center text-white font-bold">
+                3</div>
+              <div class="ml-4">
+                <h3 class="text-xl font-semibold text-white mb-2">Development</h3>
+                <p class="text-gray-300 mb-4">Our team of expert developers builds the web scraping solution using the
+                  most appropriate technologies for your specific use case.</p>
+                <div class="bg-gray-800/50 rounded-lg p-4">
+                  <div class="flex items-center mb-2">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Scraper implementation</span>
+                  </div>
+                  <div class="flex items-center mb-2">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Data processing pipeline</span>
+                  </div>
+                  <div class="flex items-center">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Integration with your systems</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="process-step">
+            <div class="flex items-start">
+              <div
+                class="flex-shrink-0 bg-gradient-to-r from-cyan-500 to-emerald-500 rounded-full h-10 w-10 flex items-center justify-center text-white font-bold">
+                4</div>
+              <div class="ml-4">
+                <h3 class="text-xl font-semibold text-white mb-2">Testing & Validation</h3>
+                <p class="text-gray-300 mb-4">We rigorously test the scraper to ensure it reliably extracts the
+                  required
+                  data and handles edge cases appropriately.</p>
+                <div class="bg-gray-800/50 rounded-lg p-4">
+                  <div class="flex items-center mb-2">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Data accuracy verification</span>
+                  </div>
+                  <div class="flex items-center mb-2">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Edge case handling</span>
+                  </div>
+                  <div class="flex items-center">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Performance optimization</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="process-step">
+            <div class="flex items-start">
+              <div
+                class="flex-shrink-0 bg-gradient-to-r from-cyan-500 to-emerald-500 rounded-full h-10 w-10 flex items-center justify-center text-white font-bold">
+                5</div>
+              <div class="ml-4">
+                <h3 class="text-xl font-semibold text-white mb-2">Deployment</h3>
+                <p class="text-gray-300 mb-4">We deploy the solution to production, setting up scheduled runs or APIs
+                  as
+                  needed for your specific use case.</p>
+                <div class="bg-gray-800/50 rounded-lg p-4">
+                  <div class="flex items-center mb-2">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Cloud infrastructure setup</span>
+                  </div>
+                  <div class="flex items-center mb-2">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Job scheduling</span>
+                  </div>
+                  <div class="flex items-center">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Monitoring implementation</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 6 -->
+          <div class="process-step">
+            <div class="flex items-start">
+              <div
+                class="flex-shrink-0 bg-gradient-to-r from-cyan-500 to-emerald-500 rounded-full h-10 w-10 flex items-center justify-center text-white font-bold">
+                6</div>
+              <div class="ml-4">
+                <h3 class="text-xl font-semibold text-white mb-2">Maintenance & Support</h3>
+                <p class="text-gray-300 mb-4">We provide ongoing maintenance and support to ensure your web scraping
+                  solution continues to work reliably as target websites evolve.</p>
+                <div class="bg-gray-800/50 rounded-lg p-4">
+                  <div class="flex items-center mb-2">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">24/7 monitoring</span>
+                  </div>
+                  <div class="flex items-center mb-2">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Rapid failure recovery</span>
+                  </div>
+                  <div class="flex items-center">
+                    <svg class="h-5 w-5 text-cyan-400 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="text-white">Regular updates and improvements</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="py-20 bg-gradient-to-b from-dark-blue to-darker-blue">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl md:text-4xl font-bold mb-4">Use <span class="gradient-text">Cases</span></h2>
+          <p class="text-gray-300 max-w-2xl mx-auto">Discover how our web scraping solutions can be applied across
+            different industries and use cases.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Use Case 1 -->
+          <div
+            class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 transform transition-all hover:scale-105">
+            <div class="text-cyan-400 mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Price Monitoring</h3>
+            <p class="text-gray-300 mb-4">Track competitors' pricing strategies and market trends to optimize your own
+              pricing for maximum competitiveness and profitability.</p>
+            <ul class="text-gray-400 space-y-2">
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Competitor price tracking
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Dynamic pricing strategies
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Historical pricing analysis
+              </li>
+            </ul>
+          </div>
+
+          <!-- Use Case 2 -->
+          <div
+            class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 transform transition-all hover:scale-105">
+            <div class="text-cyan-400 mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Market Research</h3>
+            <p class="text-gray-300 mb-4">Gather comprehensive market data to understand trends, identify
+              opportunities,
+              and make data-driven business decisions.</p>
+            <ul class="text-gray-400 space-y-2">
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Industry trend analysis
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Competitive landscape mapping
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Consumer sentiment analysis
+              </li>
+            </ul>
+          </div>
+
+          <!-- Use Case 3 -->
+          <div
+            class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 transform transition-all hover:scale-105">
+            <div class="text-cyan-400 mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Lead Generation</h3>
+            <p class="text-gray-300 mb-4">Extract valuable contact information and business details to fuel your sales
+              and marketing efforts with high-quality leads.</p>
+            <ul class="text-gray-400 space-y-2">
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Business contact extraction
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Targeted prospect identification
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                CRM data enrichment
+              </li>
+            </ul>
+          </div>
+
+          <!-- Use Case 4 -->
+          <div
+            class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 transform transition-all hover:scale-105">
+            <div class="text-cyan-400 mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Real Estate Data</h3>
+            <p class="text-gray-300 mb-4">Collect and analyze property listings, pricing trends, and market dynamics
+              to
+              gain a competitive edge in real estate investments.</p>
+            <ul class="text-gray-400 space-y-2">
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Property listing aggregation
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Rental market analysis
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Neighborhood trend tracking
+              </li>
+            </ul>
+          </div>
+
+          <!-- Use Case 5 -->
+          <div
+            class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 transform transition-all hover:scale-105">
+            <div class="text-cyan-400 mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Content Aggregation</h3>
+            <p class="text-gray-300 mb-4">Gather relevant content from multiple sources to create comprehensive news
+              feeds, product catalogs, or research databases.</p>
+            <ul class="text-gray-400 space-y-2">
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                News and article aggregation
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Product catalog creation
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Research database compilation
+              </li>
+            </ul>
+          </div>
+
+          <!-- Use Case 6 -->
+          <div
+            class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 transform transition-all hover:scale-105">
+            <div class="text-cyan-400 mb-6">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+            </div>
+            <h3 class="text-xl font-semibold text-white mb-3">Sentiment Analysis</h3>
+            <p class="text-gray-300 mb-4">Extract and analyze customer reviews, social media mentions, and forum
+              discussions to understand public perception of your brand or products.</p>
+            <ul class="text-gray-400 space-y-2">
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Review and feedback collection
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Brand perception monitoring
+              </li>
+              <li class="flex items-start">
+                <svg class="h-5 w-5 text-cyan-400 mr-2 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                Competitive sentiment comparison
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-20 relative overflow-hidden">
+      <div class="blob bg-emerald-500 w-96 h-96 -top-48 -right-48 opacity-10"></div>
+      <div class="blob bg-cyan-500 w-96 h-96 -bottom-48 -left-48 opacity-10"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div
+          class="bg-gradient-to-r from-blue-900/40 to-cyan-900/40 backdrop-filter backdrop-blur-lg rounded-2xl p-8 md:p-12 shadow-xl">
+          <div class="md:flex md:items-center md:justify-between">
+            <div class="md:w-2/3">
+              <h2 class="text-3xl font-bold text-white mb-4">Ready to harness the power of web data?</h2>
+              <p class="text-gray-300 mb-6 md:mb-0">Contact us today to discuss your web scraping project and discover
+                how our expertise can help you extract valuable insights from the web.</p>
+            </div>
+            <div class="md:w-1/3 md:text-right">
+              <a href="#contact"
+                class="inline-block bg-gradient-to-r from-cyan-500 to-emerald-500 py-3 px-8 rounded-lg text-white font-medium shadow-lg hover:shadow-xl transform transition-all hover:-translate-y-1">Get
+                Started</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <s></s>
+    </div>
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-12 px-6 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <!-- Company Info -->
+          <div>
+            <h3 class="text-xl font-bold text-white mb-4">WebDevCo</h3>
+            <p class="text-gray-400 mb-6">Creating stunning digital experiences that drive business growth.</p>
+            <div class="flex space-x-4">
+              <a href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+                </svg>
+              </a>
+              <a href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                </svg>
+              </a>
+              <a href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                </svg>
+              </a>
+              <a href="#"
+                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Quick Links -->
+          <div>
+            <h3 class="text-xl font-bold text-white mb-4">Quick Links</h3>
+            <ul class="space-y-2">
+              <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Home</a>
+              </li>
+              <li><a href="#services"
+                  class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Services</a></li>
+              <li><a href="#portfolio"
+                  class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Portfolio</a></li>
+              <li><a href="#pricing"
+                  class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Pricing</a></li>
+              <li><a href="#contact"
+                  class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Contact</a></li>
+            </ul>
+          </div>
+
+          <!-- Services -->
+          <div>
+            <h3 class="text-xl font-bold text-white mb-4">Services</h3>
+            <ul class="space-y-2">
+              <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Web
+                  Design</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Web
+                  Development</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">E-Commerce</a>
+              </li>
+              <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Mobile
+                  Apps</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Digital
+                  Marketing</a></li>
+            </ul>
+          </div>
+
+          <!-- Newsletter -->
+          <div>
+            <h3 class="text-xl font-bold text-white mb-4">Newsletter</h3>
+            <p class="text-gray-400 mb-4">Subscribe to our newsletter to receive updates and special offers.</p>
+            <form action="#" method="POST" class="flex">
+              <input type="email" placeholder="Your email"
+                class="flex-grow bg-gray-800 text-white rounded-l-lg p-3 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+              <button type="submit"
+                class="bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white font-medium py-3 px-4 rounded-r-lg transition-all duration-300">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 WebDevCo. All rights reserved.</p>
+          <div class="flex space-x-6">
+            <a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300 text-sm">Privacy
+              Policy</a>
+            <a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300 text-sm">Terms
+              of
+              Service</a>
+            <a href="#" class="text-gray-400 hover:text-emerald-400 transition-colors duration-300 text-sm">Cookie
+              Policy</a>
+          </div>
+        </div>
+      </div>
+
+    </footer>

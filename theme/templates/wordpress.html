@@ -1,0 +1,585 @@
+{% load static tailwind_tags %}
+{% tailwind_css %}
+{% load static %}
+{% load static tailwind_tags %}
+{% tailwind_css %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>WordPress Development | Your Company</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/flowbite/2.2.0/flowbite.min.css" rel="stylesheet" />
+    </head>
+
+    <body class="bg-gray-950 text-white min-h-screen">
+        <!-- Header/Navigation would go here -->
+        <nav class="bg-transparent fixed w-full z-50 transition-all duration-300" id="navbar">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between h-16">
+                    <div class="flex items-center">
+                        <div class="text-2xl font-bold gradient-text">DebuggerPro</div>
+                    </div>
+                    <div class="hidden md:flex items-center space-x-8">
+                        <a href="{% url 'index' %}"
+                            class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Home</a>
+                        <a href="{% url 'skills_page' %}"
+                            class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Services</a>
+                        <a href="{% url 'projects' %}"
+                            class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Projects</a>
+                        <a href="{% url 'about' %}"
+                            class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">About</a>
+                        <a href="{% url 'contact' %}"
+                            class="text-gray-300 hover:text-cyan-400 transition-colors duration-300">Contact</a>
+                    </div>
+                    <div class="md:hidden flex mr-14 items-center">
+                        <button class="text-gray-300">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+        <!-- Hero Section -->
+        <div class="relative overflow-hidden bg-gradient-to-b from-gray-900 to-gray-950">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-10 md:mb-0">
+                        <div class="text-green-400 mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                            </svg>
+                        </div>
+                        <h1 class="text-4xl font-bold tracking-tight text-white mb-4">WordPress Development</h1>
+                        <p class="text-xl text-gray-300 mb-6">Professional WordPress websites and custom themes tailored
+                            to your brand with scalable, SEO-optimized solutions.</p>
+                        <div class="flex space-x-4">
+                            <a href="#contact"
+                                class="bg-green-500 hover:bg-green-600 text-white font-medium py-2 px-6 rounded-lg transition duration-300">Start
+                                Your Project</a>
+                            <a href="#solutions"
+                                class="border border-green-400 text-green-400 hover:bg-green-400/10 font-medium py-2 px-6 rounded-lg transition duration-300">Explore
+                                Solutions</a>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 flex justify-center">
+                        <div
+                            class="w-full max-w-md h-80 bg-gray-800/50 backdrop-filter backdrop-blur-lg rounded-xl relative overflow-hidden">
+                            <div class="absolute inset-0 bg-gradient-to-br from-green-500/20 to-emerald-500/20"></div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div class="h-40 w-40 bg-gray-900/60 rounded-2xl relative overflow-hidden mx-auto">
+                                        <div class="absolute inset-x-0 top-0 h-1 bg-gray-700 rounded-t-lg"></div>
+                                        <div class="absolute inset-0 flex items-center justify-center">
+                                            <div
+                                                class="w-24 h-24 bg-green-400/20 rounded-full flex items-center justify-center">
+                                                <div class="w-16 h-16 text-green-400">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                        fill="currentColor">
+                                                        <path
+                                                            d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 19.5c-5.215 0-9.5-4.285-9.5-9.5S6.785 2.5 12 2.5s9.5 4.285 9.5 9.5-4.285 9.5-9.5 9.5z" />
+                                                        <path
+                                                            d="M3.319 9.319C3.319 8.603 3.475 7.915 3.786 7.256c0.238-0.508 0.528-0.984 0.876-1.432c-1.028 1.299-1.643 2.957-1.643 4.756c0 4.195 3.305 7.5 7.5 7.5c1.799 0 3.456-0.615 4.756-1.643c-0.447 0.349-0.924 0.638-1.432 0.876c-0.659 0.312-1.347 0.467-2.063 0.467c-2.125 0-4.219-1.355-4.639-3.963c-0.12-0.743-0.158-1.498-0.119-2.242c0.038-0.741 0.159-1.475 0.359-2.207c0.238-0.866 0.545-1.657 0.909-2.371c0.365-0.713 0.786-1.359 1.256-1.938c0.3-0.369 0.624-0.704 0.967-1.01c-1.408 1.286-2.56 3.068-3.294 5.324z" />
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div
+                                        class="h-40 w-40 bg-gray-900/60 rounded-2xl relative overflow-hidden mx-auto flex items-center justify-center">
+                                        <div class="h-32 w-32 bg-green-400/10 rounded-lg p-2">
+                                            <div class="grid grid-cols-2 grid-rows-2 gap-1 h-full">
+                                                <div class="bg-green-400/20 rounded"></div>
+                                                <div class="bg-green-400/30 rounded"></div>
+                                                <div class="bg-green-400/40 rounded"></div>
+                                                <div class="bg-green-400/20 rounded"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technologies Section -->
+        <section class="py-16 bg-gray-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <h2 class="text-3xl font-bold text-white mb-6">WordPress Expertise</h2>
+                    <p class="text-gray-300">We leverage the power and flexibility of WordPress to build professional,
+                        feature-rich websites tailored to your specific needs.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+                    <!-- Custom Theme Development -->
+                    <div
+                        class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 border border-gray-800 hover:border-green-400/30 transition-all">
+                        <div class="text-green-400 mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+                                <line x1="16" y1="8" x2="2" y2="22"></line>
+                                <line x1="17.5" y1="15" x2="9" y2="15"></line>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-4">Custom Theme Development</h3>
+                        <p class="text-gray-300 mb-6">Bespoke WordPress themes designed to perfectly match your brand
+                            identity and business requirements.</p>
+                        <ul class="text-gray-400 space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-green-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Unique, customized designs
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-green-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Responsive for all devices
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-green-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                SEO-optimized architecture
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- E-Commerce Solutions -->
+                    <div
+                        class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 border border-gray-800 hover:border-green-400/30 transition-all">
+                        <div class="text-green-400 mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="9" cy="21" r="1"></circle>
+                                <circle cx="20" cy="21" r="1"></circle>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-4">WooCommerce Solutions</h3>
+                        <p class="text-gray-300 mb-6">Complete e-commerce websites with secure payment processing,
+                            inventory management, and seamless shopping experiences.</p>
+                        <ul class="text-gray-400 space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-green-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Custom product catalogs
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-green-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Secure payment gateways
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-green-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Shipping & inventory integrations
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Plugin Development -->
+                    <div
+                        class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 border border-gray-800 hover:border-green-400/30 transition-all">
+                        <div class="text-green-400 mb-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3">
+                                </path>
+                                <path d="M16 12l-4-4-4 4M12 16V8"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-white mb-4">Custom Plugin Development</h3>
+                        <p class="text-gray-300 mb-6">Tailor-made WordPress plugins that extend functionality and add
+                            unique features to your website.</p>
+                        <ul class="text-gray-400 space-y-2 mb-6">
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-green-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Bespoke functionality
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-green-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Third-party integrations
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="h-5 w-5 text-green-400 mr-2 mt-0.5" fill="none" stroke="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M5 13l4 4L19 7" />
+                                </svg>
+                                Performance optimization
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Types Section -->
+        <section id="solutions" class="py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <h2 class="text-3xl font-bold text-white mb-6">WordPress Solutions We Deliver</h2>
+                    <p class="text-gray-300">From business websites to online stores, we build WordPress solutions that
+                        help businesses grow online and achieve their goals.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
+                    <!-- Business Websites -->
+                    <div class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 flex">
+                        <div class="mr-6">
+                            <div class="text-green-400 bg-green-400/10 p-3 rounded-lg inline-block">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Business Websites</h3>
+                            <p class="text-gray-300">Professional corporate websites with custom designs, advanced
+                                content management, and lead generation features.</p>
+                        </div>
+                    </div>
+
+                    <!-- E-commerce Stores -->
+                    <div class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 flex">
+                        <div class="mr-6">
+                            <div class="text-green-400 bg-green-400/10 p-3 rounded-lg inline-block">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-2">E-commerce Stores</h3>
+                            <p class="text-gray-300">WooCommerce-powered online stores with product management, secure
+                                checkout, and customer account features.</p>
+                        </div>
+                    </div>
+
+                    <!-- Membership Sites -->
+                    <div class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 flex">
+                        <div class="mr-6">
+                            <div class="text-green-400 bg-green-400/10 p-3 rounded-lg inline-block">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Membership Sites</h3>
+                            <p class="text-gray-300">WordPress membership portals with controlled access, subscription
+                                management, and exclusive member content areas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Blogs & Publications -->
+                    <div class="bg-gray-900/30 backdrop-filter backdrop-blur-lg rounded-xl p-6 flex">
+                        <div class="mr-6">
+                            <div class="text-green-400 bg-green-400/10 p-3 rounded-lg inline-block">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-semibold text-white mb-2">Blogs & Publications</h3>
+                            <p class="text-gray-300">Content-focused websites with advanced editorial tools, category
+                                management, and reader engagement features.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Development Process -->
+        <section class="py-16 bg-gray-900/50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <h2 class="text-3xl font-bold text-white mb-6">Our WordPress Development Process</h2>
+                    <p class="text-gray-300">We follow a structured approach to deliver high-quality WordPress websites
+                        on time and within budget.</p>
+                </div>
+
+                <div class="relative">
+                    <!-- Timeline line -->
+                    <div
+                        class="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-green-400/30 transform -translate-x-1/2">
+                    </div>
+
+                    <div class="space-y-12">
+                        <!-- Step 1 -->
+                        <div class="md:flex md:items-center">
+                            <div class="md:w-1/2 md:pr-12 md:text-right">
+                                <h3 class="text-xl font-semibold text-white mb-2">Discovery & Planning</h3>
+                                <p class="text-gray-300">We analyze your requirements, define features, create user
+                                    personas, and develop a detailed project roadmap.</p>
+                            </div>
+                            <div class="md:w-12 flex justify-center my-4 md:my-0">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-green-500/20 border-2 border-green-400 flex items-center justify-center z-10">
+                                    <span class="text-green-400 font-bold">1</span>
+                                </div>
+                            </div>
+                            <div class="md:w-1/2 md:pl-12"></div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="md:flex md:items-center">
+                            <div class="md:w-1/2 md:pr-12"></div>
+                            <div class="md:w-12 flex justify-center my-4 md:my-0">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-green-500/20 border-2 border-green-400 flex items-center justify-center z-10">
+                                    <span class="text-green-400 font-bold">2</span>
+                                </div>
+                            </div>
+                            <div class="md:w-1/2 md:pl-12">
+                                <h3 class="text-xl font-semibold text-white mb-2">Design & Prototyping</h3>
+                                <p class="text-gray-300">We create wireframes, design mockups, and interactive
+                                    prototypes to ensure an intuitive and engaging user experience.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="md:flex md:items-center">
+                            <div class="md:w-1/2 md:pr-12 md:text-right">
+                                <h3 class="text-xl font-semibold text-white mb-2">Theme Development</h3>
+                                <p class="text-gray-300">Our developers build custom WordPress themes and functionality
+                                    following best practices for performance and security.</p>
+                            </div>
+                            <div class="md:w-12 flex justify-center my-4 md:my-0">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-green-500/20 border-2 border-green-400 flex items-center justify-center z-10">
+                                    <span class="text-green-400 font-bold">3</span>
+                                </div>
+                            </div>
+                            <div class="md:w-1/2 md:pl-12"></div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="md:flex md:items-center">
+                            <div class="md:w-1/2 md:pr-12"></div>
+                            <div class="md:w-12 flex justify-center my-4 md:my-0">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-green-500/20 border-2 border-green-400 flex items-center justify-center z-10">
+                                    <span class="text-green-400 font-bold">4</span>
+                                </div>
+                            </div>
+                            <div class="md:w-1/2 md:pl-12">
+                                <h3 class="text-xl font-semibold text-white mb-2">Content Integration</h3>
+                                <p class="text-gray-300">We integrate your content, set up pages, posts, and custom post
+                                    types to ensure your site is ready to launch.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 5 -->
+                        <div class="md:flex md:items-center">
+                            <div class="md:w-1/2 md:pr-12 md:text-right">
+                                <h3 class="text-xl font-semibold text-white mb-2">Testing & Optimization</h3>
+                                <p class="text-gray-300">We perform rigorous testing for functionality, responsiveness,
+                                    performance, and SEO to ensure a flawless user experience.</p>
+                            </div>
+                            <div class="md:w-12 flex justify-center my-4 md:my-0">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-green-500/20 border-2 border-green-400 flex items-center justify-center z-10">
+                                    <span class="text-green-400 font-bold">5</span>
+                                </div>
+                            </div>
+                            <div class="md:w-1/2 md:pl-12"></div>
+                        </div>
+
+                        <!-- Step 6 -->
+                        <div class="md:flex md:items-center">
+                            <div class="md:w-1/2 md:pr-12"></div>
+                            <div class="md:w-12 flex justify-center my-4 md:my-0">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-green-500/20 border-2 border-green-400 flex items-center justify-center z-10">
+                                    <span class="text-green-400 font-bold">6</span>
+                                </div>
+                            </div>
+                            <div class="md:w-1/2 md:pl-12">
+                                <h3 class="text-xl font-semibold text-white mb-2">Launch & Support</h3>
+                                <p class="text-gray-300">We handle site deployment, provide training, and offer ongoing
+                                    maintenance and support to keep your WordPress site secure and up-to-date.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Footer -->
+        <footer class="bg-gray-900 py-12 px-6 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <!-- Company Info -->
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-4">WebDevCo</h3>
+                        <p class="text-gray-400 mb-6">Creating stunning digital experiences that drive business growth.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z" />
+                                </svg>
+                            </a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                                </svg>
+                            </a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                </svg>
+                            </a>
+                            <a href="#"
+                                class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-gray-300 hover:bg-gray-700 hover:text-white transition-all duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor"
+                                    viewBox="0 0 24 24">
+                                    <path
+                                        d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-4">Quick Links</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Home</a>
+                            </li>
+                            <li><a href="#services"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Services</a>
+                            </li>
+                            <li><a href="#portfolio"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Portfolio</a>
+                            </li>
+                            <li><a href="#pricing"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Pricing</a>
+                            </li>
+                            <li><a href="#contact"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Contact</a>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Services -->
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-4">Services</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Web
+                                    Design</a></li>
+                            <li><a href="#"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Web
+                                    Development</a></li>
+                            <li><a href="#"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">E-Commerce</a>
+                            </li>
+                            <li><a href="#"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Mobile
+                                    Apps</a></li>
+                            <li><a href="#"
+                                    class="text-gray-400 hover:text-emerald-400 transition-colors duration-300">Digital
+                                    Marketing</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div>
+                        <h3 class="text-xl font-bold text-white mb-4">Newsletter</h3>
+                        <p class="text-gray-400 mb-4">Subscribe to our newsletter to receive updates and special offers.
+                        </p>
+                        <form action="#" method="POST" class="flex">
+                            <input type="email" placeholder="Your email"
+                                class="flex-grow bg-gray-800 text-white rounded-l-lg p-3 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                            <button type="submit"
+                                class="bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-600 hover:to-cyan-600 text-white font-medium py-3 px-4 rounded-r-lg transition-all duration-300">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                                    stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2025 WebDevCo. All rights reserved.</p>
+                    <div class="flex space-x-6">
+                        <a href="#"
+                            class="text-gray-400 hover:text-emerald-400 transition-colors duration-300 text-sm">Privacy
+                            Policy</a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-emerald-400 transition-colors duration-300 text-sm">Terms
+                            of
+                            Service</a>
+                        <a href="#"
+                            class="text-gray-400 hover:text-emerald-400 transition-colors duration-300 text-sm">Cookie
+                            Policy</a>
+                    </div>
+                </div>
+            </div>
+
+        </footer>
+    </body>
+
+</html>
